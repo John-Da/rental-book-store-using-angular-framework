@@ -1,0 +1,35 @@
+.auth-form-container {
+  width: 100%; 
+  max-width: 440px;
+  padding: 48px 32px;
+}
+
+.auth-title {
+  margin-bottom: 32px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+}
+
+.form-group input,
+.input-wrapper input {
+  padding: 14px 16px;
+  font-size: 0.95rem;
+}
+
+.toggle-pw {
+  right: 14px;
+}
+
+.error-banner {
+  margin-bottom: 16px;
+}
+
+.auth-link-text {
+  margin-bottom: 20px;
+}

@@ -1,0 +1,182 @@
+[
+    {
+        "id": 1,
+        "rentalId": 1,
+        "memberId": 6,
+        "amount": 0.0,
+        "reason": "No fine — returned on time",
+        "issuedAt": null,
+        "paidAt": null,
+        "status": "waived"
+    },
+    {
+        "id": 2,
+        "rentalId": 3,
+        "memberId": 13,
+        "amount": 0.0,
+        "reason": "No fine — returned on time",
+        "issuedAt": null,
+        "paidAt": null,
+        "status": "waived"
+    },
+    {
+        "id": 3,
+        "rentalId": 8,
+        "memberId": 8,
+        "amount": 15.0,
+        "reason": "Book not returned — 15 day(s) overdue (฿1.00/day fee)",
+        "issuedAt": "2026-05-06T08:00:00Z",
+        "paidAt": null,
+        "status": "unpaid"
+    },
+    {
+        "id": 4,
+        "rentalId": 9,
+        "memberId": 6,
+        "amount": 0.0,
+        "reason": "No fine — returned on time",
+        "issuedAt": null,
+        "paidAt": null,
+        "status": "waived"
+    },
+    {
+        "id": 5,
+        "rentalId": 11,
+        "memberId": 8,
+        "amount": 0.0,
+        "reason": "No fine — returned on time",
+        "issuedAt": null,
+        "paidAt": null,
+        "status": "waived"
+    },
+    {
+        "id": 6,
+        "rentalId": 15,
+        "memberId": 6,
+        "amount": 0.0,
+        "reason": "No fine — returned on time",
+        "issuedAt": null,
+        "paidAt": null,
+        "status": "waived"
+    },
+    {
+        "id": 7,
+        "rentalId": 19,
+        "memberId": 14,
+        "amount": 13.0,
+        "reason": "Book not returned — 13 day(s) overdue (฿1.00/day fee)",
+        "issuedAt": "2026-05-08T08:00:00Z",
+        "paidAt": "2026-05-21T10:00:00Z",
+        "status": "paid"
+    },
+    {
+        "id": 8,
+        "rentalId": 22,
+        "memberId": 4,
+        "amount": 0.0,
+        "reason": "No fine — returned on time",
+        "issuedAt": null,
+        "paidAt": null,
+        "status": "waived"
+    },
+    {
+        "id": 9,
+        "rentalId": 23,
+        "memberId": 13,
+        "amount": 13.0,
+        "reason": "Book not returned — 13 day(s) overdue (฿1.00/day fee)",
+        "issuedAt": "2026-05-08T08:00:00Z",
+        "paidAt": null,
+        "status": "unpaid"
+    },
+    {
+        "id": 10,
+        "rentalId": 24,
+        "memberId": 15,
+        "amount": 4.0,
+        "reason": "Book not returned — 4 day(s) overdue (฿1.00/day fee)",
+        "issuedAt": "2026-05-17T08:00:00Z",
+        "paidAt": "2026-05-21T10:00:00Z",
+        "status": "paid"
+    },
+    {
+        "id": 11,
+        "rentalId": 27,
+        "memberId": 8,
+        "amount": 3.0,
+        "reason": "Book not returned — 3 day(s) overdue (฿1.00/day fee)",
+        "issuedAt": "2026-05-18T08:00:00Z",
+        "paidAt": null,
+        "status": "unpaid"
+    },
+    {
+        "id": 12,
+        "rentalId": 28,
+        "memberId": 13,
+        "amount": 1.0,
+        "reason": "Book not returned — 1 day(s) overdue (฿1.00/day fee)",
+        "issuedAt": "2026-05-20T08:00:00Z",
+        "paidAt": "2026-05-21T10:00:00Z",
+        "status": "paid"
+    },
+    {
+        "id": 13,
+        "rentalId": 30,
+        "memberId": 5,
+        "amount": 0.0,
+        "reason": "No fine — returned on time",
+        "issuedAt": null,
+        "paidAt": null,
+        "status": "waived"
+    },
+    {
+        "id": 14,
+        "rentalId": 31,
+        "memberId": 13,
+        "amount": 0.0,
+        "reason": "No fine — returned on time",
+        "issuedAt": null,
+        "paidAt": null,
+        "status": "waived"
+    },
+    {
+        "id": 15,
+        "rentalId": 33,
+        "memberId": 8,
+        "amount": 0.0,
+        "reason": "No fine — returned on time",
+        "issuedAt": null,
+        "paidAt": null,
+        "status": "waived"
+    },
+    {
+        "id": 16,
+        "rentalId": 36,
+        "memberId": 4,
+        "amount": 5.0,
+        "reason": "Book not returned — 5 day(s) overdue (฿1.00/day fee)",
+        "issuedAt": "2026-05-16T08:00:00Z",
+        "paidAt": null,
+        "status": "unpaid"
+    },
+    {
+        "id": 17,
+        "rentalId": 37,
+        "memberId": 1,
+        "amount": 12.0,
+        "reason": "Book not returned — 12 day(s) overdue (฿1.00/day fee)",
+        "issuedAt": "2026-05-09T08:00:00Z",
+        "paidAt": "2026-05-21T10:00:00Z",
+        "status": "paid"
+    },
+    {
+        "id": 18,
+        "rentalId": 40,
+        "memberId": 14,
+        "amount": 0.0,
+        "reason": "No fine — returned on time",
+        "issuedAt": null,
+        "paidAt": null,
+        "status": "waived"
+    }
+]

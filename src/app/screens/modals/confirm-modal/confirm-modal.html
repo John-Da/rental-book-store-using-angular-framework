@@ -1,0 +1,41 @@
+<div class="modal-overlay" (click)="close.emit()">
+    <div class="modald" (click)="$event.stopPropagation()">
+
+        <h3 class="modal-title" style="align-self:flex-start">Confirm your order</h3>
+
+        @for (item of rentalItems; track item.bookId) {
+        <div class="modal-item" style="width:100%">
+            <div>
+                <p class="modal-item-title">{{ item.bookTitle }}</p>
+                <p class="modal-item-meta">{{ item.author }} · {{ item.duration }} days · Quantity: {{ item.quantity }}</p>
+            </div>
+            <span class="modal-item-price">THB {{ item.pricePerDay.toFixed(0) }}</span>
+        </div>
+        <div class="modal-divider"></div>
+        }
+
+        <div class="modal-total" style="width:100%">
+            <span>Total</span>
+            <span>THB {{ total.toFixed(0) }}</span>
+        </div>
+
+        <div class="modal-payment-method">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+            </svg>
+            @if (activeTab === 'qr') {
+            QR / PromptPay · 068-765-4231
+            } @else {
+            Bank transfer · Kasikorn Bank (KBank)
+            }
+        </div>
+
+        <div style="flex-direction:column; display:flex; width:100%; gap:8px; margin-top:4px">
+            <button class="btn-confirm" (click)="confirm.emit()" [disabled]="isConfirming">
+                {{ isConfirming ? 'Confirming...' : 'Confirm order' }}
+            </button>
+            <button class="btn-keep" (click)="close.emit()">Cancel</button>
+        </div>
+
+    </div>
+</div>

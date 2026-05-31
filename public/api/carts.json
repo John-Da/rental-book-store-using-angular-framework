@@ -1,0 +1,68 @@
+{
+  "id": 1,
+  "customerId": 8,
+  "status": "PENDING",
+  "totalPrice": 105,
+  "items": [
+    {
+      "id": 1,
+      "rentalId": 1,
+      "bookId": 8,
+      "quantity": 1,
+      "duration": 3,
+      "pricePerDay": 1.99,
+      "subtotal": 35,
+      "dueDate": null,
+      "book": {
+        "id": 8,
+        "title": "It's a Magical World",
+        "author": "Micheal J.",
+        "imageUrl": "",
+        "isAvailable": true,
+        "quantity": 5,
+        "dailyRentalPrice": 1.99,
+        "category": { "name": "novel" }
+      }
+    },
+    {
+      "id": 2,
+      "rentalId": 1,
+      "bookId": 7,
+      "quantity": 2,
+      "duration": 7,
+      "pricePerDay": 1.99,
+      "subtotal": 60,
+      "dueDate": null,
+      "book": {
+        "id": 7,
+        "title": "The Silent Forest",
+        "author": "Jane Doe",
+        "imageUrl": "",
+        "isAvailable": true,
+        "quantity": 3,
+        "dailyRentalPrice": 1.99,
+        "category": { "name": "fiction" }
+      }
+    },
+    {
+      "id": 3,
+      "rentalId": 1,
+      "bookId": 6,
+      "quantity": 1,
+      "duration": 3,
+      "pricePerDay": 1.99,
+      "subtotal": 35,
+      "dueDate": null,
+      "book": {
+        "id": 6,
+        "title": "Zero Days Left",
+        "author": "Sam Park",
+        "imageUrl": "",
+        "isAvailable": false,
+        "quantity": 0,
+        "dailyRentalPrice": 1.99,
+        "category": { "name": "thriller" }
+      }
+    }
+  ]
+}

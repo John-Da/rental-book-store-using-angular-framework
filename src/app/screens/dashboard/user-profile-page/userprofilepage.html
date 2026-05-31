@@ -1,0 +1,311 @@
+@if (isLoadingOut()) {
+  <app-loading></app-loading>
+} @else {
+  <div class="flex min-h-screen">
+    <aside class="w-64 flex-shrink-0">
+      <app-sidebar />
+    </aside>
+
+    <main class="flex-1 px-16 pb-32">
+      <div class="flex items-center justify-between py-8">
+        <div class="flex items-center gap-4">
+          <div
+            class="inline-flex h-18 w-18 items-center justify-center rounded-full border"
+            style="background-color: var(--color-bg-section); border-color: var(--color-border)"
+          >
+            <span class="material-symbols-outlined text-2xl" style="color: var(--color-text-muted)">
+              person
+            </span>
+          </div>
+
+          <div>
+            <h1 class="text-2xl font-bold" style="color: var(--color-text-primary)">
+              {{ currentUser()?.name }}
+            </h1>
+
+            <p style="color: var(--color-text-muted)">
+              {{ currentUser()?.email }}
+            </p>
+          </div>
+        </div>
+
+        <div class="text-right">
+          <h3 class="text-sm" style="color: var(--color-text-muted)">Member since</h3>
+
+          <h2 class="font-semibold" style="color: var(--color-text-primary)">
+            {{ currentUser()?.membershipDate | date: 'longDate' }}
+          </h2>
+        </div>
+      </div>
+
+      <hr style="border-color: var(--color-border)" />
+
+      <div class="max-w-3xl">
+        <h2 class="py-8 text-xl font-bold" style="color: var(--color-text-primary)">
+          Personal Information
+        </h2>
+
+        @if (isLoading()) {
+          <p class="py-4" style="color: var(--color-text-muted)">Loading...</p>
+        } @else {
+          <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="grid grid-cols-2 gap-8">
+            @for (item of fieldItems(); track item.key) {
+              <div class="flex flex-col">
+                <label class="text-sm" style="color: var(--color-text-muted)">
+                  {{ item.label }}
+                </label>
+
+                <div
+                  class="inline-flex items-center justify-between rounded-sm border p-2"
+                  [style.border-color]="
+                    item.isEditable ? 'var(--color-primary-light)' : 'var(--color-border)'
+                  "
+                  style="background-color: var(--color-bg-page)"
+                >
+                  <input
+                    type="text"
+                    [formControlName]="item.key"
+                    class="w-full border-none bg-transparent outline-none focus:ring-0 text-base disabled:text-gray-400"
+                  />
+
+                  <button
+                    type="button"
+                    (click)="toggleEdit(item)"
+                    class="flex items-center justify-center"
+                  >
+                    <span
+                      class="material-symbols-outlined text-sm leading-none"
+                      [style.color]="
+                        item.isEditable ? 'var(--color-primary)' : 'var(--color-text-muted)'
+                      "
+                    >
+                      edit_square
+                    </span>
+                  </button>
+                </div>
+
+                @if (profileForm.get(item.key)?.errors && profileForm.get(item.key)?.touched) {
+                  @if (profileForm.get(item.key)?.hasError('required')) {
+                    <span class="mt-1 text-xs" style="color: var(--color-error)">
+                      {{ item.label }} is required.
+                    </span>
+                  }
+
+                  @if (profileForm.get(item.key)?.hasError('email')) {
+                    <span class="mt-1 text-xs" style="color: var(--color-error)">
+                      Please enter a valid email address.
+                    </span>
+                  }
+
+                  @if (profileForm.get(item.key)?.hasError('pattern')) {
+                    <span class="mt-1 text-xs" style="color: var(--color-error)">
+                      @if (item.key === 'phone') {
+                        Phone number must contain only numbers.
+                      } @else {
+                        {{ item.label }} contains invalid characters.
+                      }
+                    </span>
+                  }
+
+                  @if (profileForm.get(item.key)?.hasError('maxlength')) {
+                    <span class="mt-1 text-xs" style="color: var(--color-error)">
+                      @if (item.key === 'phone') {
+                        The password must be at most 10 digits.
+                      }
+                    </span>
+                  }
+                } @else {
+                  <span class="mt-1 text-xs" style="color: var(--color-text-muted)">
+                    {{ item.hint }}
+                  </span>
+                }
+              </div>
+            }
+
+            <button
+              type="submit"
+              [disabled]="profileForm.invalid"
+              class="grid-column-span-2 block w-fit rounded-sm px-4 py-2 disabled:opacity-50"
+              style="background-color: var(--btn-primary-bg); color: var(--btn-primary-text)"
+            >
+              Save profile
+            </button>
+          </form>
+        }
+
+        <div>
+          <h2 class="py-8 text-lg font-bold" style="color: var(--color-text-primary)">
+            Change password
+          </h2>
+
+          <form [formGroup]="updatePassword" class="flex flex-col gap-8">
+            <div class="flex flex-col">
+              <label class="text-sm" style="color: var(--color-text-muted)">
+                Current password
+              </label>
+
+              <div
+                class="flex w-full items-center justify-between rounded-sm border p-2"
+                style="background-color: var(--color-bg-page); border-color: var(--color-border)"
+              >
+                <input
+                  [type]="showCurrentPassword() ? 'text' : 'password'"
+                  placeholder="Enter your current password"
+                  formControlName="currentPasswordCtrl"
+                  class="w-full border-none bg-transparent outline-none focus:ring-0"
+                  style="color: var(--color-text-body)"
+                />
+
+                <button
+                  type="button"
+                  (click)="toggleShowPassword('current')"
+                  class="flex items-center justify-center"
+                >
+                  <span
+                    class="material-symbols-outlined text-sm"
+                    style="color: var(--color-text-muted)"
+                  >
+                    {{ showCurrentPassword() ? 'visibility_off' : 'visibility' }}
+                  </span>
+                </button>
+              </div>
+
+              @if (
+                updatePassword.get('currentPasswordCtrl')?.hasError('minlength') &&
+                updatePassword.get('currentPasswordCtrl')?.touched
+              ) {
+                <span class="mt-1 text-xs" style="color: var(--color-error)">
+                  The password must be at least 6 characters.
+                </span>
+              } @else if (
+                updatePassword.get('currentPasswordCtrl')?.hasError('pattern') &&
+                updatePassword.get('currentPasswordCtrl')?.touched
+              ) {
+                <span class="mt-1 text-xs" style="color: var(--color-error)">
+                  The password contains invalid characters.
+                </span>
+              } @else {
+                <span class="mt-1 text-xs" style="color: var(--color-text-muted)">
+                  At least 6 characters. Letters, numbers, and _ @ only.
+                </span>
+              }
+            </div>
+
+            <div class="grid grid-cols-2 gap-8">
+              <div class="flex flex-col">
+                <label class="text-sm" style="color: var(--color-text-muted)"> New password </label>
+
+                <div
+                  class="flex w-full items-center justify-between rounded-sm border p-2"
+                  style="background-color: var(--color-bg-page); border-color: var(--color-border)"
+                >
+                  <input
+                    [type]="showNewPassword() ? 'text' : 'password'"
+                    placeholder="Enter your new password"
+                    formControlName="newPasswordCtrl"
+                    class="w-full border-none bg-transparent outline-none focus:ring-0"
+                    style="color: var(--color-text-body)"
+                  />
+
+                  <button
+                    type="button"
+                    (click)="toggleShowPassword('new')"
+                    class="flex items-center justify-center"
+                  >
+                    <span
+                      class="material-symbols-outlined text-sm"
+                      style="color: var(--color-text-muted)"
+                    >
+                      {{ showNewPassword() ? 'visibility_off' : 'visibility' }}
+                    </span>
+                  </button>
+                </div>
+
+                @if (
+                  updatePassword.get('newPasswordCtrl')?.hasError('minlength') &&
+                  updatePassword.get('newPasswordCtrl')?.touched
+                ) {
+                  <span class="mt-1 text-xs" style="color: var(--color-error)">
+                    The password must be at least 6 characters.
+                  </span>
+                } @else if (
+                  updatePassword.get('newPasswordCtrl')?.hasError('pattern') &&
+                  updatePassword.get('newPasswordCtrl')?.touched
+                ) {
+                  <span class="mt-1 text-xs" style="color: var(--color-error)">
+                    The password contains invalid characters.
+                  </span>
+                } @else if (
+                  updatePassword.hasError('passwordSameAsCurrent') &&
+                  updatePassword.get('newPasswordCtrl')?.touched
+                ) {
+                  <span class="mt-1 text-xs" style="color: var(--color-error)">
+                    New password must be different from current password.
+                  </span>
+                } @else {
+                  <span class="mt-1 text-xs" style="color: var(--color-text-muted)">
+                    At least 6 characters. Must differ from current password.
+                  </span>
+                }
+              </div>
+
+              <div class="flex flex-col">
+                <label class="text-sm" style="color: var(--color-text-muted)">
+                  Confirm password
+                </label>
+
+                <div
+                  class="flex w-full items-center justify-between rounded-sm border p-2"
+                  style="background-color: var(--color-bg-page); border-color: var(--color-border)"
+                >
+                  <input
+                    [type]="showConfirmPassword() ? 'text' : 'password'"
+                    placeholder="Enter your confirm password"
+                    formControlName="confirmPasswordCtrl"
+                    class="w-full border-none bg-transparent outline-none focus:ring-0"
+                    style="color: var(--color-text-body)"
+                  />
+
+                  <button
+                    type="button"
+                    (click)="toggleShowPassword('confirm')"
+                    class="flex items-center justify-center"
+                  >
+                    <span
+                      class="material-symbols-outlined text-sm"
+                      style="color: var(--color-text-muted)"
+                    >
+                      {{ showConfirmPassword() ? 'visibility_off' : 'visibility' }}
+                    </span>
+                  </button>
+                </div>
+
+                @if (
+                  updatePassword.hasError('passwordMismatch') &&
+                  updatePassword.get('confirmPasswordCtrl')?.touched
+                ) {
+                  <span class="mt-1 text-xs" style="color: var(--color-error)">
+                    Passwords don't match.
+                  </span>
+                } @else {
+                  <span class="mt-1 text-xs" style="color: var(--color-text-muted)">
+                    Must match the new password.
+                  </span>
+                }
+              </div>
+            </div>
+
+            <button
+              type="button"
+              (click)="savePassword()"
+              class="block w-fit rounded-sm px-4 py-2"
+              style="background-color: var(--btn-primary-bg); color: var(--btn-primary-text)"
+            >
+              Update password
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+}

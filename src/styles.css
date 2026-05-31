@@ -1,0 +1,601 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+:root {
+  /* ── Primary brand ── */
+  --color-primary: #2d5a3d; /* Forest Green — buttons, nav, active */
+  --color-primary-dark: #1e3a2a; /* Deep Forest — footer, hover */
+  --color-primary-hover: #1e3a2a; /* same as dark, button hover state */
+  --color-primary-light: #4a7c5f; /* Sage Green — chips, links, icons */
+  --color-primary-tint: #dff2e7; /* Mint Tint — active badge bg */
+  --color-primary-tint-text: #1a6b3a; /* text on mint tint */
+  --color-footer-text: #c8dacc; /* muted text inside footer */
+
+  /* ── Warm neutrals ── */
+  --color-bg-page: #fffdf7; /* Paper White — page, card bg */
+  --color-bg-section: #f5f0e8; /* Warm Linen — sections, input bg */
+  --color-bg-muted: #e8e0cc; /* Parchment — book cover, skeleton */
+  --color-tan: #c5b99a; /* Tan — borders, stars, logo ring */
+
+  /* ── Borders ── */
+  --color-border: #e0d9cc; /* default border */
+  --color-border-strong: #c5b99a; /* stronger border (tan) */
+
+  /* ── Text ── */
+  --color-text-primary: #1a1a1a; /* Ink — headings, titles */
+  --color-text-body: #4a4a4a; /* Charcoal — body text */
+  --color-text-muted: #888888; /* Muted Gray — meta, placeholders */
+
+  /* ── Status: Active ── */
+  --color-active-bg: #dff2e7;
+  --color-active-text: #1a6b3a;
+
+  /* ── Status: Overdue / Error ── */
+  --color-overdue-bg: #fdecea;
+  --color-overdue-text: #c0392b;
+  --color-error: #c0392b; /* standalone error color */
+
+  /* ── Status: Returned / Warning ── */
+  --color-warning-bg: #fff4de;
+  --color-warning-text: #a0620a;
+
+  /* ── Status: Info ── */
+  --color-info-bg: #eaf0ff;
+  --color-info-text: #2b5ac6;
+
+  /* ── Progress bars ── */
+  --color-progress-ok: #2d5a3d; /* plenty of time left */
+  --color-progress-warn: #e8a020; /* getting close */
+  --color-progress-danger: #c0392b; /* overdue */
+
+  /* ── Buttons ── */
+  --btn-primary-bg: #2d5a3d;
+  --btn-primary-text: #fffdf7;
+  --btn-primary-hover: #1e3a2a;
+  --btn-secondary-bg: #f5f0e8;
+  --btn-secondary-text: #2d5a3d;
+  --btn-secondary-border: #2d5a3d;
+  --btn-ghost-border: #c5b99a;
+  --btn-ghost-text: #2d5a3d;
+  --btn-danger-bg: #c0392b;
+  --btn-danger-text: #fff;
+
+  /* ── Logo wordmark ── */
+  --wordmark-script: #c5b99a; /* "Folio" tan script */
+  --wordmark-bold: #4a7c5f; /* "Leaflet" sage bold */
+
+  /* -- Start -- */
+  --color-star: #facc15;
+
+  /* ── Spacing & radius ── */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Custom Font Family */
+  --font-heading: 'Lora', Georgia, serif; /* Page titles, section headers (About, Newest Books) */
+  --font-body: 'DM Sans', system-ui, sans-serif; /* UI text, nav, forms, tables, descriptions */
+  --font-mono: 'DM Mono', 'Courier New', monospace; /* Order IDs, account numbers, PromptPay IDs */
+  --font-leaflet:
+    'Roboto', sans-serif; /* Small labels, status badges, metadata (ISBN, availability) */
+  --font-folio:
+    'Great Vibes', cursive; /* Decorative brand moments — logo tagline, special callouts */
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-bg-page);
+    color: var(--color-text-body);
+    font-family: var(--font-body);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:hover {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: white;
+  }
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-folio {
+  font-family: var(--font-folio);
+}
+
+.font-leaflet {
+  font-family: var(--font-leaflet);
+}
+
+/* ── Shared base ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+  white-space: nowrap;
+}
+
+/* ── Primary ── */
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+.btn-primary:hover {
+  background-color: var(--btn-primary-hover);
+}
+
+/* ── Secondary ── */
+.btn-secondary {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  border: 1.3px solid var(--btn-secondary-border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--btn-primary-hover);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-hover);
+}
+
+/* ── Danger ── */
+.btn-danger {
+  background-color: var(--btn-danger-bg);
+  color: var(--btn-danger-text);
+}
+
+.btn-danger:hover {
+  background-color: #a93226;
+}
+
+/* ── Ghost ── */
+.btn-ghost {
+  background-color: transparent;
+  color: var(--btn-ghost-text);
+  border: 1.3px solid var(--btn-ghost-border);
+}
+
+.btn-ghost:hover {
+  background-color: var(--color-bg-section);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out forwards;
+}
+/* ── Modal shared styles ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modald {
+  background: #fff;
+  border-radius: 20px;
+  padding: 32px 28px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #fde8e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e74c3c;
+}
+
+.modal-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #111;
+}
+
+.modal-desc {
+  font-size: 0.875rem;
+  color: #666;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.modal-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #fff8ec;
+  border: 1px solid #f5c842;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.85rem;
+  color: #b45309;
+  width: 100%;
+  line-height: 1.5;
+}
+
+.modal-summary {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.modal-summary-label {
+  font-size: 0.8rem;
+  color: #2e5c3e;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.modal-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.modal-order-id-label {
+  color: #888;
+}
+
+.modal-order-id {
+  font-weight: 600;
+  color: #111;
+}
+
+.modal-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 8px 0;
+  width: 100%;
+}
+
+.modal-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 4px;
+}
+
+.modal-item-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.modal-item-meta {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.modal-item-price {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.modal-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #111;
+  width: 100%;
+}
+
+.modal-payment-method {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: #555;
+  width: 100%;
+  padding: 8px 0;
+}
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.btn-keep {
+  padding: 13px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.btn-keep:hover {
+  border-color: #aaa;
+}
+
+.btn-yes-cancel {
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: #e74c3c;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-yes-cancel:hover {
+  background: #c0392b;
+}
+
+
+.btn-confirm {
+  width: 100%;
+  padding: 14px;
+  background: #2e5c3e;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-bottom: 12px;
+}
+
+.btn-confirm:hover {
+  background: #234a30;
+}
+
+.btn-cancel {
+  width: 100%;
+  padding: 14px;
+  background: #fff;
+  color: #111;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.btn-cancel:hover {
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+.breadcrumb a {
+  font-family: var(--font-leaflet);
+  font-size: 16px;
+  color: var(--color-primary-light);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  text-transform: capitalize;
+}
+
+.breadcrumb a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.sep {
+  font-size: 16px;
+  color: var(--color-text-muted);
+}
+
+.crumb-current {
+  font-family: var(--font-leaflet);
+  font-size: 16px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+/* Shared styles */
+
+.auth-layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.auth-image {
+  width: 50%;
+  background-image: url('/assets/images/books.jpg');
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+.auth-form-side {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  overflow-y: auto;
+}
+
+.auth-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #111;
+  text-align: center;
+}
+
+.form-group label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #111;
+  margin-bottom: 6px;
+}
+
+.form-group label.error-label,
+.required,
+.field-error {
+  color: #c0392b;
+}
+
+.required {
+  margin-left: 2px;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.form-group input,
+.input-wrapper input {
+  width: 100%;
+  border: 1.5px solid #c8d4c8;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+  background: #fff;
+  color: #111;
+}
+
+.form-group input:focus,
+.input-wrapper input:focus {
+  border-color: #2e5c3e;
+}
+
+.form-group input.input-error,
+.input-wrapper input.input-error {
+  border-color: #c0392b;
+}
+
+.toggle-pw {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #888;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fde8e8;
+  border: 1.5px solid #e8b4b4;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #c0392b;
+  font-size: 0.9rem;
+}
+
+.auth-link-text {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.auth-link {
+  color: #2e7d4f;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  background: #2e5c3e;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #234a30;
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}

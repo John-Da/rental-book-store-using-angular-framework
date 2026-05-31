@@ -1,0 +1,116 @@
+<div class="mb-5 flex flex-col items-center justify-center">
+  <div
+    class="mb-4 flex h-24 w-24 items-center justify-center rounded-full"
+    [style.background-color]="iconBg"
+    [style.color]="iconColor"
+  >
+    <span class="material-symbols-outlined !text-[64px]">{{ icon }}</span>
+  </div>
+  <h1 class="text-2xl font-bold" style="color: var(--color-text-primary)">{{ title }}</h1>
+  <p class="text-sm" style="color: var(--color-text-muted)">{{ subtitle }}</p>
+</div>
+
+<div class="mx-auto flex w-full max-w-2xl flex-col items-center gap-3">
+  @if (isLoading) {
+    <div class="flex items-center gap-3 p-12">
+      <span class="material-symbols-outlined animate-spin">progress_activity</span>
+      <span>Loading...</span>
+    </div>
+  } @else {
+
+    <!-- ORDER ID -->
+    <div class="flex w-full justify-between rounded-sm border p-3"
+      style="background-color: var(--color-bg-page); border-color: var(--color-border)">
+      <h2 class="text-lg font-bold">Order ID</h2>
+      <!-- ✅ was order.orderId -->
+      <h2 class="text-lg font-bold">#{{ order.id }}</h2>
+    </div>
+
+    <!-- BOOKS -->
+    <div class="w-full rounded-sm border p-3"
+      style="background-color: var(--color-bg-page); border-color: var(--color-border)">
+      <h1 class="pb-3 text-base font-bold">Rented books</h1>
+
+      <div class="max-h-[400px] overflow-y-auto pr-1">
+        <div class="flex flex-col gap-3">
+          <!-- ✅ was order.books — now order.items, track item.id -->
+          @for (item of order.items; track item.id) {
+            <div
+              (click)="onBookClick(item.bookId)"
+              class="flex w-full cursor-pointer items-center justify-between rounded-sm border p-3 transition-colors hover:opacity-70"
+              style="background-color: var(--color-bg-page); border-color: var(--color-border)">
+
+              <div class="flex items-center gap-3">
+                <img [src]="item.imageUrl" [alt]="item.title"
+                  class="h-16 w-12 object-contain" />
+                <div>
+                  <h3 class="text-base font-bold truncate max-w-64">
+                    {{ item.title }}
+                    <span style="color: var(--color-text-muted)"> × {{ item.quantity }}</span>
+                  </h3>
+                  <!-- ✅ was item.author · item.duration -->
+                  <p class="text-xs" style="color: var(--color-text-muted)">
+                    {{ item.author }} · {{ item.duration }} days
+                  </p>
+                </div>
+              </div>
+
+              @if (showRentalStatus) {
+                <span
+                  [style]="getItemStatusStyle(item.status)"
+                  class="inline-block rounded-full px-2.5 py-1 text-xs font-semibold capitalize">
+                  {{ getItemStatusLabel(item.status) }}
+                </span>
+              }
+
+              <div class="flex flex-col items-center">
+                <h3 class="text-base font-bold">
+                  Due {{ item.dueDate | date: 'MMMM d, y' }}
+                </h3>
+                <h3 class="text-sm" style="color: var(--color-primary)">
+                  {{ getPriceEach(item) | currency: 'USD' : 'symbol' : '1.2-2' }}
+                </h3>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- TOTAL -->
+      <div class="flex flex-col gap-4 p-4">
+        <div class="flex justify-between">
+          <h3 class="font-semibold">Total Items :</h3>
+          <!-- ✅ was totalQuantity signal, now getter -->
+          <h3 class="font-semibold">
+            {{ totalQuantity }} {{ totalQuantity === 1 ? 'item' : 'items' }}
+          </h3>
+        </div>
+        <hr style="border-color: var(--color-border)" />
+        <div class="flex justify-between">
+          <h3 class="text-lg font-bold">Total Price :</h3>
+          <h3 class="text-lg font-bold">
+            {{ totalPrice | currency: 'USD' : 'symbol' : '1.2-2' }}
+          </h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- PICKUP -->
+    <div class="flex w-full flex-col gap-4 rounded-sm border p-3"
+      style="background-color: var(--color-bg-page); border-color: var(--color-border)">
+      <h1 class="text-base font-bold">Pick up location</h1>
+      @for (item of details; track $index) {
+        <div class="flex items-center gap-3 p-2">
+          <span class="material-symbols-outlined !text-[24px]"
+            style="color: var(--color-primary)">{{ item.icon }}</span>
+          <div class="flex flex-col">
+            <span class="text-sm" style="color: var(--color-text-muted)">{{ item.label }}</span>
+            <h3 class="text-sm font-bold">{{ item.detail }}</h3>
+          </div>
+        </div>
+      }
+    </div>
+
+    <ng-content />
+  }
+</div>

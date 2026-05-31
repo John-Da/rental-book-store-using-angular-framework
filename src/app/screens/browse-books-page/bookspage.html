@@ -1,0 +1,326 @@
+@switch (bookState()){
+
+    @case ('loading') {
+        <app-loading></app-loading>
+    }
+
+    @case('not-found') {
+        <app-page404></app-page404>
+    }
+
+    @case('found'){
+    <div class="bookpage-container">
+        <div class="flex gap-[6px] py-4 px-10 items-center 
+        border-b-[1px] border-b-[var(--color-border)]
+        justify-between w-full max-w-screen-2xl mx-auto
+        ">
+            <nav class="breadcrumb">
+                <a href="/">home</a>
+                <span class="sep"><i class="fa-solid fa-angle-right"></i></span>
+                <a href="/books">books</a>
+
+                @if (searchQuery || selectedCategoryId !== 0) {
+                    <span class="sep"><i class="fa-solid fa-angle-right"></i></span>
+                    <span class="crumb-current">
+                    @if (searchQuery) {
+                        {{ searchQuery }}
+                    } @else {
+                        {{ selectedCategory }}
+                    }
+                    </span>
+                }
+            </nav>
+
+            <div class="action-box flex items-center justify-center gap-8">
+
+                <div class="pricerange flex flex-col items-end gap-[1px]">
+
+                    <div class="flex items-center justify-start gap-3">
+                        <span class="price-label">Rental price</span>
+
+                        <!-- MIN -->
+                        <input
+                            type="text"
+                            inputmode="decimal"
+                            [placeholder]="'Min: ' + minPrice"
+                            [(ngModel)]="minPrice"
+                            (input)="onlyNumber('min')"
+                            class="
+                                w-[110px] rounded-lg px-4 py-2
+                                border border-zinc-200 bg-white
+                                focus:outline-none
+                            "
+                        >
+
+                        <i class="fa-solid fa-minus text-[12px] text-zinc-400"></i>
+
+                        <!-- MAX -->
+                        <input
+                            type="text"
+                            inputmode="decimal"
+                            [placeholder]="'Max: ' + maxPrice"
+                            [(ngModel)]="maxPrice"
+                            (input)="onlyNumber('max')"
+                            class="
+                                w-[110px] rounded-lg px-4 py-2
+                                border border-zinc-200 bg-white
+                                focus:outline-none
+                            "
+                        >
+                    </div>
+
+                    <!-- ERROR -->
+                    <div class="h-[2px]">
+                        @if(showPriceError){
+                            <span class="mt-2 text-[10px] font-light text-red-500">
+                                Max price must be greater than or equal to Min price
+                            </span>
+                        }
+                    </div>
+                </div>
+
+                <!-- FILTER BAR -->
+                <div class="flex flex-wrap items-center gap-4">
+
+                    <!-- CATEGORY -->
+                    <div class="relative group">
+
+                        <!-- BUTTON -->
+                        <button class="
+                            flex items-center justify-between gap-2
+                            rounded-xl border border-[var(--color-border)]
+                            bg-[var(--color-bg-page)]
+                            px-5 py-3 my-2
+                            text-sm font-medium
+                            text-[var(--color-text)]
+                            shadow-sm transition-all duration-200
+
+                            hover:border-[var(--color-primary)]
+                            hover:shadow-md
+
+                            max-w-[220px]
+                        ">
+                            <span class="flex items-center gap-2 min-w-0">
+                                <i class="fa-solid fa-layer-group text-[13px] shrink-0"></i>
+
+                                <span class="truncate">
+                                    Category: {{ selectedCategory }}
+                                </span>
+                            </span>
+
+                            <i class="
+                                fa-solid fa-angle-down text-[12px] shrink-0
+                                transition-transform duration-200
+                                group-hover:rotate-180
+                            "></i>
+                        </button>
+
+                        <!-- DROPDOWN -->
+                        <div class="
+                            absolute left-0 top-[100%]
+                            hidden group-hover:flex
+                            flex-col
+                            w-[220px]
+                            overflow-hidden
+                            rounded-2xl
+                            border border-[var(--color-border)]
+                            bg-[var(--color-bg-page)]
+                            shadow-xl
+                            z-50
+                        ">
+
+                            <!-- HEADER -->
+                            <div class="
+                                px-5 py-3
+                                border-b border-[var(--color-border)]
+                                text-xs font-semibold uppercase tracking-wide
+                                text-[var(--color-text-secondary)]
+                            ">
+                                Categories
+                            </div>
+
+                            <!-- ITEMS -->
+                            @for (category of categories(); track category.id) {
+                                @if (category.amount !== 0){
+                                    <button 
+                                        (click)="filterByCategory(category)"
+                                        class="
+                                            flex items-center justify-between
+                                            px-5 py-4
+                                            text-sm
+                                            transition-all duration-150
+
+                                            hover:bg-[var(--btn-secondary-bg)]
+                                            hover:pl-6
+                                        ">
+                                            <span class="font-medium text-left">
+                                                {{ category.name }}
+                                            </span>
+                                            <span class="
+                                                rounded-full
+                                                bg-[var(--btn-secondary-bg)]
+                                                px-2.5 py-1
+                                                text-xs text-right
+                                            ">
+                                                {{ category.amount }}
+                                            </span>
+                                        </button>
+                                }
+                            }
+
+                        </div>
+                    </div>
+
+                    <!-- SORT -->
+                    <div class="relative group">
+
+                        <!-- BUTTON -->
+                        <button class="
+                            flex items-center justify-between gap-2
+                            rounded-xl border border-[var(--color-border)]
+                            bg-[var(--color-bg-page)]
+                            px-5 py-3 my-2
+                            text-sm font-medium text-[var(--color-text)]
+                            shadow-sm transition-all duration-200
+                            hover:border-[var(--color-primary)] hover:shadow-md
+                            max-w-[220px]
+                        ">
+                            <span class="flex items-center gap-2 min-w-0">
+                                <i class="fa-solid fa-arrow-down-wide-short text-[13px] shrink-0"></i>
+                                <span class="truncate">
+                                    Sort by: {{ selectedSort }}
+                                </span>
+                            </span>
+                            <i class="fa-solid fa-angle-down text-[12px] shrink-0 transition-transform duration-200 group-hover:rotate-180"></i>
+                        </button>
+
+                        <!-- DROPDOWN -->
+                        <div class="
+                            absolute left-[-13%] top-[100%]
+                            hidden group-hover:flex flex-col
+                            w-[220px] overflow-hidden rounded-2xl
+                            border border-[var(--color-border)]
+                            bg-[var(--color-bg-page)] shadow-xl z-50
+                        ">
+
+                            <!-- HEADER -->
+                            <div class="px-5 py-3 border-b border-[var(--color-border)]
+                            text-xs font-semibold uppercase tracking-wide
+                            text-[var(--color-text-secondary)]">
+                            Sorting Options
+                            </div>
+
+                            <!-- SORT ITEMS -->
+                            @for (option of sortOptions; track option.value) {
+                            <button
+                                (click)="setSort(option.value)"
+                                class="
+                                px-5 py-4 text-left text-sm
+                                transition-all duration-150
+                                hover:bg-[var(--btn-secondary-bg)]
+                                "
+                                [class.text-[var(--color-primary)]]="selectedSort === option.value"
+                                [class.font-semibold]="selectedSort === option.value"
+                            >
+                                {{ option.label }}
+                            </button>
+                            }
+
+                        </div>
+                        </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <section class="flex flex-col w-full max-w-screen-2xl mx-auto">
+            @if (hasNoResult()){
+                <div class="no-result-container
+                flex flex-col items-center justify-center
+                gap-3 py-24
+                ">
+                    <div class="icon-wrapper 
+                    flex flex-col items-center justify-center
+                    ">
+                        <i class="fa-solid fa-book-open text-4xl text-zinc-300"></i>
+                        <p class="text-zinc-400 mt-2">No result found for 
+                            <span class="text-[var(--color-primary)] font-bold">
+                                @if (searchQuery) {
+                                    "{{ searchQuery }}"
+                                } @else {
+                                    {{ selectedCategory }}
+                                }
+                            </span>
+                        </p>
+                        <p class="text-zinc-400 mt-2">
+                            Try a different keyword or browse by categories below
+                        </p>
+                    </div>
+                    <div class="categories-wrapper
+                        flex items-start justify-center gap-3
+                    ">
+                        @for (cat of (categories() | slice:1:6); track cat.id){
+                            @if (cat.id !== 0){
+                                <button (click)="filterByCategory(cat)"
+                                class="border-[1.2px] border-[var(--color-active-text)]
+                                bg-[var(--color-active-bg)] text-[var(--color-active-text)]
+                                rounded-full px-3 py-1
+                                ">
+                                    {{ cat.name }}
+                                </button>
+                            }
+                        }
+                    </div>
+                </div>
+            } @else {
+                <div class="books-wrapper-container">
+                    @for (book of books(); track book.id) {
+                        <app-bookcard [book]="book" />
+                    }
+                </div>
+            }
+        </section>
+
+        @if (!hasNoResult() && moreBooks) {
+            <div class="pagination flex items-center justify-center gap-1 w-full py-6 bg-[var(--color-bg-muted)]">
+
+                <!-- First -->
+                <button (click)="startPage()" [disabled]="currentPage() === 1"
+                    class="px-3 py-2 rounded disabled:opacity-30 hover:bg-[var(--color-bg-hover)]">
+                    <i class="fa-solid fa-angles-left"></i>
+                </button>
+
+                <!-- Prev -->
+                <button (click)="prevPage()" [disabled]="currentPage() === 1"
+                    class="px-3 py-2 rounded disabled:opacity-30 hover:bg-[var(--color-bg-hover)]">
+                    <i class="fa-solid fa-angle-left"></i>
+                </button>
+
+                <!-- Page Numbers -->
+                @for (page of pageNumbers; track page) {
+                <button (click)="goToPage(page)"
+                    [class.bg-[var(--btn-primary-bg)]]="page === currentPage()"
+                    [class.text-white]="page === currentPage()"
+                    class="px-3 py-2 rounded hover:bg-[var(--color-bg-hover)] min-w-[2.5rem]">
+                        {{ page }}
+                </button>
+                }
+
+                <!-- Next -->
+                <button (click)="nextPage()" [disabled]="currentPage() === totalPages()"
+                    class="px-3 py-2 rounded disabled:opacity-30 hover:bg-[var(--color-bg-hover)]">
+                    <i class="fa-solid fa-angle-right"></i>
+                </button>
+
+                <!-- Last -->
+                <button (click)="endPage()" [disabled]="currentPage() === totalPages()"
+                    class="px-3 py-2 rounded disabled:opacity-30 hover:bg-[var(--color-bg-hover)]">
+                    <i class="fa-solid fa-angles-right"></i>
+                </button>
+
+            </div>
+            }
+    </div>
+    }
+}

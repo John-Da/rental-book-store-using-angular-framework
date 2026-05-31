@@ -1,0 +1,34 @@
+[
+    {
+        "id": 1,
+        "bookId": 1,
+        "memberId": 1,
+        "rating": 5,
+        "comment": "A masterpiece. The story moved me deeply.",
+        "createdAt": "2025-05-08T15:00:00Z"
+    },
+    {
+        "id": 2,
+        "bookId": 2,
+        "memberId": 4,
+        "rating": 5,
+        "comment": "Disturbingly relevant even today. Must read.",
+        "createdAt": "2025-04-30T10:00:00Z"
+    },
+    {
+        "id": 3,
+        "bookId": 4,
+        "memberId": 2,
+        "rating": 4,
+        "comment": "Complex world-building, took a few chapters to get into but worth it.",
+        "createdAt": "2025-05-13T20:00:00Z"
+    },
+    {
+        "id": 4,
+        "bookId": 3,
+        "memberId": 1,
+        "rating": 4,
+        "comment": "Beautifully written, though the ending felt abrupt.",
+        "createdAt": "2025-04-17T10:00:00Z"
+    }
+]

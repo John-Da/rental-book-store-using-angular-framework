@@ -1,0 +1,72 @@
+<div class="flex flex-col gap-4 px-6 py-6">
+  <!-- Icon + Title -->
+  <div class="flex flex-col items-center gap-2">
+    <div
+      class="flex h-16 w-16 items-center justify-center rounded-full"
+      style="background-color: var(--color-overdue-bg); color: var(--color-overdue-text)"
+    >
+      <span class="material-symbols-outlined !text-[32px]">delete</span>
+    </div>
+    <h1 class="text-xl font-bold" style="color: var(--color-text-primary)">Cancel this order?</h1>
+    <p class="text-center text-sm" style="color: var(--color-text-muted)">
+      This action cannot be undone. Your order will be permanently cancelled and your rental period
+      will not be reserved.
+    </p>
+  </div>
+
+  <!-- Order Summary -->
+  <div
+    class="w-full rounded-sm border p-3"
+    style="background-color: var(--color-info-bg); border-color: var(--color-border-strong)"
+  >
+    <div class="px-3">
+      <h3 class="text-lg font-bold">Order Summary</h3>
+      <div class="flex justify-between">
+        <h4 class="font-semibold">Order ID</h4>
+        <h4 class="font-bold">#{{ data.order.id }}</h4>
+      </div>
+    </div>
+    <hr class="my-1 border-gray-300" />
+    <div class="max-h-64 overflow-y-auto">
+      @for (item of data.order.items; track $index) {
+        <div class="flex w-full items-center justify-between rounded-sm p-3">
+          <div>
+            <h3 class="text-base font-bold" style="color: var(--color-text-primary)">
+              {{ item.title }}
+              <span style="color: var(--color-text-muted)"> × {{ item.quantity }}</span>
+            </h3>
+            <p class="text-xs" style="color: var(--color-text-muted)">
+              {{ item.author }} · {{ item.duration }} days
+            </p>
+          </div>
+          <div class="flex flex-col items-end">
+            <h3 class="text-sm font-bold">Due {{ item.dueDate | date: 'MMMM d, y' }}</h3>
+            <h3 class="text-sm" style="color: var(--color-primary)">
+              {{ item.totalPrice | currency: 'USD' : 'symbol' : '1.2-2' }}
+            </h3>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="flex gap-3">
+    <button
+      type="button"
+      (click)="keep()"
+      class="w-full rounded-sm border px-4 py-2"
+      style="border-color: var(--color-border); color: var(--color-text-body)"
+    >
+      Keep order
+    </button>
+    <button
+      type="button"
+      (click)="confirm()"
+      class="w-full rounded-sm px-4 py-2 text-white"
+      style="background-color: #dc2626"
+    >
+      Yes, cancel order
+    </button>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+[
+    {
+        "id": 1,
+        "name": "Classic Literature",
+        "description": "Timeless literary works that have stood the test of time",
+        "slug": "classic-literature",
+        "icon": "book"
+    },
+    {
+        "id": 2,
+        "name": "Science Fiction",
+        "description": "Futuristic and speculative fiction exploring science and technology",
+        "slug": "science-fiction",
+        "icon": "rocket"
+    },
+    {
+        "id": 3,
+        "name": "Mystery & Thriller",
+        "description": "Suspenseful stories with detective work and plot twists",
+        "slug": "mystery-thriller",
+        "icon": "search"
+    },
+    {
+        "id": 4,
+        "name": "Non-Fiction",
+        "description": "Factual books covering real events, people, and ideas",
+        "slug": "non-fiction",
+        "icon": "file-text"
+    },
+    {
+        "id": 5,
+        "name": "Fantasy",
+        "description": "Imaginative fiction with magical elements and world-building",
+        "slug": "fantasy",
+        "icon": "wand-sparkles"
+    },
+    {
+        "id": 6,
+        "name": "Biography",
+        "description": "Life stories of notable and influential people",
+        "slug": "biography",
+        "icon": "user"
+    }
+]

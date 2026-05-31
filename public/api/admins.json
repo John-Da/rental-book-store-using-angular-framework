@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "name": "Apinya Kamolphan",
+        "email": "apinya.admin@library.com",
+        "role": "admin",
+        "passwordHash": "$2b$10$examplehashstring1",
+        "createdAt": "2022-01-01T08:00:00Z",
+        "lastLoginAt": "2025-05-14T08:30:00Z"
+    },
+    {
+        "id": 2,
+        "name": "Kittipong Saelim",
+        "email": "kitti.lib@library.com",
+        "role": "librarian",
+        "passwordHash": "$2b$10$examplehashstring2",
+        "createdAt": "2022-06-15T09:00:00Z",
+        "lastLoginAt": "2025-05-13T17:00:00Z"
+    }
+]

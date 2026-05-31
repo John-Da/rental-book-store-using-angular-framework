@@ -1,0 +1,34 @@
+@if (isLoading || isCheckingSession()) {
+  <div class="fixed inset-0 z-[9999] flex items-center justify-center
+              bg-[var(--color-bg-page)]">
+    <app-loading />
+  </div>
+}
+
+@if (sessionDialog.isLoadingOut()) {
+  <div class="fixed bottom-6 left-6 z-[999] flex items-center gap-3
+              bg-[var(--color-bg-page)] border border-[var(--color-border)]
+              rounded-2xl shadow-xl px-5 py-4 max-w-[320px]
+              animate-fade-in">
+
+    <div class="w-9 h-9 rounded-full bg-amber-100 shrink-0
+                flex items-center justify-center">
+      <i class="fa-solid fa-clock text-amber-500 text-sm"></i>
+    </div>
+
+    <div class="flex flex-col gap-0.5">
+      <span class="text-sm font-semibold text-[var(--color-text)]">
+        You've been signed out
+      </span>
+      <span class="text-xs text-[var(--color-text-secondary)]">
+        Session ended due to inactivity
+      </span>
+    </div>
+
+  </div>
+}
+
+
+<app-toast />
+<app-auth-modal /> 
+<router-outlet />

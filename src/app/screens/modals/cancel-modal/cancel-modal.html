@@ -1,0 +1,49 @@
+<div class="modal-overlay" (click)="keep.emit()">
+    <div class="modald" (click)="$event.stopPropagation()">
+
+        <div class="modal-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+        </div>
+
+        <h3 class="modal-title">Cancel your checkout?</h3>
+        <p class="modal-desc">Your order will be permanently cancelled. You'll need to start the checkout process again if you change your mind.</p>
+
+        <div class="modal-warning">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="flex-shrink:0; margin-top:2px">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+            </svg>
+            Your QR code will expire — any pending payment will be voided and will not be processed.
+        </div>
+
+        <div class="modal-summary">
+            <p class="modal-summary-label">Order summary</p>
+            <div class="modal-summary-row">
+                <span class="modal-order-id-label">Order ID</span>
+                <span class="modal-order-id">{{ orderId }}</span>
+            </div>
+            <div class="modal-divider"></div>
+            @for (item of rentalItems; track item.bookId) {
+            <div class="modal-item">
+                <div>
+                    <p class="modal-item-title">{{ item.bookTitle }}</p>
+                    <p class="modal-item-meta">{{ item.author }} · Qty: {{ item.quantity }}</p>
+                </div>
+                <span class="modal-item-price">THB {{ item.pricePerDay.toFixed(0) }}</span>
+            </div>
+            }
+            <div class="modal-divider"></div>
+            <div class="modal-total">
+                <span>Total</span>
+                <span>THB {{ total.toFixed(0) }}</span>
+            </div>
+        </div>
+
+        <div class="modal-actions">
+            <button class="btn-keep" (click)="keep.emit()">Keep order</button>
+            <button class="btn-yes-cancel" (click)="cancel.emit()">Yes, cancel order</button>
+        </div>
+
+    </div>
+</div>

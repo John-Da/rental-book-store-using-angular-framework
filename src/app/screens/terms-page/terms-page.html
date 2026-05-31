@@ -1,0 +1,189 @@
+<section class="min-h-screen bg-[var(--color-bg-page)]">
+
+  <!-- HERO -->
+  <div class="bg-[var(--color-primary-dark)] text-white">
+    <div class="mx-auto max-w-screen-2xl px-6 lg:px-10 py-24 lg:py-32">
+      <p class="text-xs tracking-[0.25em] uppercase text-white/50 mb-4">Legal</p>
+      <h1 class="font-heading text-4xl lg:text-5xl font-bold text-white leading-tight">
+        Terms & Conditions
+      </h1>
+      <p class="mt-4 text-white/60 text-sm max-w-xl leading-7">
+        Last updated: 1 January 2026 &nbsp;·&nbsp; Please read these terms carefully before using our service.
+      </p>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="mx-auto max-w-screen-2xl px-6 lg:px-10 py-16">
+    <div class="grid gap-10 lg:grid-cols-[200px_1fr]">
+
+      <!-- SIDEBAR -->
+      <aside class="hidden lg:block">
+        <nav class="sticky top-28 space-y-1">
+
+          <button onclick="history.back()"
+                  class="flex items-center gap-2 text-sm
+                         text-[var(--color-text-muted)]
+                         hover:text-[var(--color-text-body)]
+                         transition cursor-pointer mb-6">
+            <i class="fa-solid fa-arrow-left text-xs"></i>
+            Back
+          </button>
+
+          <p class="text-xs uppercase tracking-widest text-[var(--color-text-muted)] mb-4">Sections</p>
+
+          <a [routerLink]="[]" [fragment]="'acceptance'" [replaceUrl]="true"
+             class="block px-3 py-2 text-sm rounded-sm text-[var(--color-text-body)]
+                    hover:bg-[var(--color-bg-section)] hover:text-[var(--color-primary)]
+                    transition border-l-2 border-transparent hover:border-[var(--color-primary)]">
+            Acceptance of Terms
+          </a>
+          <a [routerLink]="[]" [fragment]="'eligibility'" [replaceUrl]="true"
+             class="block px-3 py-2 text-sm rounded-sm text-[var(--color-text-body)]
+                    hover:bg-[var(--color-bg-section)] hover:text-[var(--color-primary)]
+                    transition border-l-2 border-transparent hover:border-[var(--color-primary)]">
+            Eligibility
+          </a>
+          <a [routerLink]="[]" [fragment]="'rental-terms'" [replaceUrl]="true"
+             class="block px-3 py-2 text-sm rounded-sm text-[var(--color-text-body)]
+                    hover:bg-[var(--color-bg-section)] hover:text-[var(--color-primary)]
+                    transition border-l-2 border-transparent hover:border-[var(--color-primary)]">
+            Rental Terms
+          </a>
+          <a [routerLink]="[]" [fragment]="'payments'" [replaceUrl]="true"
+             class="block px-3 py-2 text-sm rounded-sm text-[var(--color-text-body)]
+                    hover:bg-[var(--color-bg-section)] hover:text-[var(--color-primary)]
+                    transition border-l-2 border-transparent hover:border-[var(--color-primary)]">
+            Payments & Fees
+          </a>
+          <a [routerLink]="[]" [fragment]="'conduct'" [replaceUrl]="true"
+             class="block px-3 py-2 text-sm rounded-sm text-[var(--color-text-body)]
+                    hover:bg-[var(--color-bg-section)] hover:text-[var(--color-primary)]
+                    transition border-l-2 border-transparent hover:border-[var(--color-primary)]">
+            User Conduct
+          </a>
+          <a [routerLink]="[]" [fragment]="'liability'" [replaceUrl]="true"
+             class="block px-3 py-2 text-sm rounded-sm text-[var(--color-text-body)]
+                    hover:bg-[var(--color-bg-section)] hover:text-[var(--color-primary)]
+                    transition border-l-2 border-transparent hover:border-[var(--color-primary)]">
+            Limitation of Liability
+          </a>
+          <a [routerLink]="[]" [fragment]="'changes'" [replaceUrl]="true"
+             class="block px-3 py-2 text-sm rounded-sm text-[var(--color-text-body)]
+                    hover:bg-[var(--color-bg-section)] hover:text-[var(--color-primary)]
+                    transition border-l-2 border-transparent hover:border-[var(--color-primary)]">
+            Changes to Terms
+          </a>
+
+        </nav>
+      </aside>
+
+      <!-- BODY -->
+      <div class="space-y-12 text-sm leading-7 text-[var(--color-text-body)]">
+
+        <p>
+          Welcome to <strong class="text-[var(--color-text-heading)]">FolioLeaflet</strong>. By accessing or using our
+          platform, you agree to be bound by these Terms & Conditions. If you do not agree, please discontinue use
+          of our services immediately.
+        </p>
+
+        <div id="acceptance" class="space-y-4">
+          <h2 class="font-heading text-xl font-bold text-[var(--color-text-heading)] pb-3 border-b border-[var(--color-border)]">
+            1. Acceptance of Terms
+          </h2>
+          <p>By creating an account or placing a rental order, you confirm that you have read, understood, and agree to these Terms & Conditions, as well as our Privacy Policy. These terms constitute a legally binding agreement between you and FolioLeaflet.</p>
+        </div>
+
+        <div id="eligibility" class="space-y-4">
+          <h2 class="font-heading text-xl font-bold text-[var(--color-text-heading)] pb-3 border-b border-[var(--color-border)]">
+            2. Eligibility
+          </h2>
+          <p>To use FolioLeaflet you must:</p>
+          <ul class="space-y-2 pl-1">
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span>Be at least 13 years of age, or have parental consent if under 18.</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span>Provide accurate and complete registration information.</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span>Have a valid email address and be located within our service area (Thailand).</li>
+          </ul>
+        </div>
+
+        <div id="rental-terms" class="space-y-4">
+          <h2 class="font-heading text-xl font-bold text-[var(--color-text-heading)] pb-3 border-b border-[var(--color-border)]">
+            3. Rental Terms
+          </h2>
+          <div class="bg-[var(--color-bg-section)] border border-[var(--color-border)] rounded-sm overflow-hidden">
+            <table class="w-full text-xs">
+              <thead>
+                <tr class="border-b border-[var(--color-border)] bg-[var(--color-primary-dark)] text-white">
+                  <th class="px-5 py-3 text-left font-semibold tracking-wide">Period</th>
+                  <th class="px-5 py-3 text-left font-semibold tracking-wide">Late Fee</th>
+                  <th class="px-5 py-3 text-left font-semibold tracking-wide">Extension</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--color-border)]">
+                <tr class="hover:bg-[var(--color-bg-page)] transition"><td class="px-5 py-3">7 days</td><td class="px-5 py-3">฿5 / day</td><td class="px-5 py-3">Allowed before due date</td></tr>
+                <tr class="hover:bg-[var(--color-bg-page)] transition"><td class="px-5 py-3">14 days</td><td class="px-5 py-3">฿5 / day</td><td class="px-5 py-3">Allowed before due date</td></tr>
+                <tr class="hover:bg-[var(--color-bg-page)] transition"><td class="px-5 py-3">30 days</td><td class="px-5 py-3">฿5 / day</td><td class="px-5 py-3">Allowed before due date</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Books must be returned in the same condition as received. Damage beyond normal wear may result in additional charges assessed at our discretion.</p>
+        </div>
+
+        <div id="payments" class="space-y-4">
+          <h2 class="font-heading text-xl font-bold text-[var(--color-text-heading)] pb-3 border-b border-[var(--color-border)]">
+            4. Payments & Fees
+          </h2>
+          <p>All prices are listed in Thai Baht (฿) and are inclusive of applicable taxes. Payment must be completed before a rental order is confirmed. We currently accept PromptPay bank transfers. FolioLeaflet reserves the right to update pricing at any time with reasonable notice.</p>
+          <div class="bg-amber-50 border border-amber-200 rounded-sm px-5 py-4 text-xs leading-6 text-amber-800 flex gap-3 items-start">
+            <i class="fa-solid fa-triangle-exclamation mt-0.5 shrink-0"></i>
+            <span>Failure to settle outstanding late fees may result in temporary suspension of your account until the balance is cleared.</span>
+          </div>
+        </div>
+
+        <div id="conduct" class="space-y-4">
+          <h2 class="font-heading text-xl font-bold text-[var(--color-text-heading)] pb-3 border-b border-[var(--color-border)]">
+            5. User Conduct
+          </h2>
+          <p>You agree not to:</p>
+          <ul class="space-y-2 pl-1">
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span>Use the platform for any unlawful purpose or in violation of these terms.</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span>Attempt to gain unauthorized access to our systems or other users' accounts.</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span>Reproduce, distribute, or resell any rented content without written permission.</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span>Submit false or fraudulent payment information.</li>
+          </ul>
+          <p>Violation of these rules may result in immediate account suspension or permanent termination without prior notice.</p>
+        </div>
+
+        <div id="liability" class="space-y-4">
+          <h2 class="font-heading text-xl font-bold text-[var(--color-text-heading)] pb-3 border-b border-[var(--color-border)]">
+            6. Limitation of Liability
+          </h2>
+          <p>FolioLeaflet provides its services "as is" and makes no warranties, expressed or implied, regarding availability, accuracy, or fitness for a particular purpose. To the maximum extent permitted by law, FolioLeaflet shall not be liable for any indirect, incidental, or consequential damages arising from your use of the platform.</p>
+        </div>
+
+        <div id="changes" class="space-y-4">
+          <h2 class="font-heading text-xl font-bold text-[var(--color-text-heading)] pb-3 border-b border-[var(--color-border)]">
+            7. Changes to Terms
+          </h2>
+          <p>We may update these Terms & Conditions from time to time. Significant changes will be notified via email or a prominent notice on our platform at least 7 days before taking effect. Continued use of FolioLeaflet after changes constitutes your acceptance of the updated terms.</p>
+        </div>
+
+        <!-- CTA -->
+        <div class="bg-[var(--color-primary-dark)] rounded-sm px-8 py-10 text-center text-white">
+          <p class="text-xs tracking-widest uppercase text-white/50 mb-2">Questions about our terms?</p>
+          <h3 class="font-heading text-2xl font-bold mb-3">We're happy to clarify</h3>
+          <p class="text-sm text-white/60 mb-6">Reach out to our team and we'll get back to you promptly.</p>
+          <a href="mailto:hello@folioleaflet.com"
+             class="inline-flex items-center gap-2 px-6 py-3
+                    bg-white text-[var(--color-primary-dark)]
+                    text-sm font-semibold rounded-sm hover:bg-white/90 transition">
+            <i class="fa-solid fa-envelope text-xs"></i>
+            Contact Support
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</section>

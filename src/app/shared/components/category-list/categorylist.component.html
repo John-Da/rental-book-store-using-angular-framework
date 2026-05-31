@@ -1,0 +1,36 @@
+<div class="categorylist">
+  <h2 class="categorylist__heading">{{ listName() }}</h2>
+
+  <div class="categorylist__row">
+    <button
+      (click)="prev()"
+      class="categorylist__nav"
+      aria-label="Previous"
+    >
+      <i class="ti ti-arrow-left" aria-hidden="true"></i>
+    </button>
+
+    <div class="overflow-hidden flex-1 py-1" #viewport>
+      <div
+        class="categorylist__track"
+        [class.categorylist__track--animated]="animate"
+        [style.gap.px]="gap"
+        [style.transform]="'translateX(-' + offset * cardWidth + 'px)'"
+      >
+      @for (bookCate of displayBookCategory; track $index) {
+        <div class="flex-shrink-0" [style.width.px]="width">
+          <app-categorycard [bookCate]="bookCate" (selected)="goToCategory($event)" />
+        </div>
+      }
+      </div>
+    </div>
+
+    <button
+      (click)="next()"
+      class="categorylist__nav"
+      aria-label="Next"
+    >
+      <i class="ti ti-arrow-right" aria-hidden="true"></i>
+    </button>
+  </div>
+</div>

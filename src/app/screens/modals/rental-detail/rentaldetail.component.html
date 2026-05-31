@@ -1,0 +1,97 @@
+<section class="rental-status">
+
+  <!-- Status Icon -->
+  <div class="status-icon"
+       [class.confirmed]="isConfirmed"
+       [class.pending]="isPendingPayment">
+    @if (isConfirmed) {
+      <lucide-angular [img]="checkIcon" [size]="32" />
+    }
+    @if (isPendingPayment) {
+      <lucide-angular [img]="clockIcon" [size]="32" />
+    }
+  </div>
+
+  <!-- Title & Subtitle -->
+  <h2 class="status-title">
+    {{ isConfirmed ? 'Rental confirmed!' : 'Awaiting payment' }}
+  </h2>
+  <p class="status-sub">
+    {{ isConfirmed ? 'Your books are ready to read. Happy reading!' : 'Please complete your payment' }}
+  </p>
+
+  <!-- Order ID -->
+  <div class="order-row">
+    <span class="order-label">Order ID</span>
+    <span class="order-value">{{ rental.id }}</span>
+  </div>
+
+  <!-- Books List -->
+  <div class="books-card">
+    <p class="card-header">Rented books</p>
+    @for (book of rental.items; track book.id) {
+      <div class="book-item">
+        <img class="book-cover" [src]="book.imageUrl" [alt]="book.title" />
+        <div class="book-info">
+          <p class="book-title">{{ book.title }}</p>
+          <span class="book-meta">{{ book.author }} · {{ rental.rentalDate }} days</span>
+        </div>
+        <span class="due-tag">Due {{ rental.rentalDate| date:'MMM d' }}</span>
+      </div>
+    }
+  </div>
+
+  <!-- Pick Up Location — confirmed only -->
+  @if (isConfirmed) {
+    <div class="pickup-card">
+      <p class="card-header">Pick up location</p>
+
+      <div class="pickup-row">
+        <span class="pickup-icon-wrap">
+          <lucide-angular [img]="buildingIcon" [size]="18" />
+        </span>
+        <div>
+          <p class="pickup-label">Branch</p>
+          <p class="pickup-value">{{ branch.name }}</p>
+        </div>
+      </div>
+
+      <div class="pickup-row">
+        <span class="pickup-icon-wrap">
+          <lucide-angular [img]="mapPinIcon" [size]="18" />
+        </span>
+        <div>
+          <p class="pickup-label">Address</p>
+          <p class="pickup-value">{{ branch.address }}</p>
+        </div>
+      </div>
+
+      <div class="pickup-row">
+        <span class="pickup-icon-wrap">
+          <lucide-angular [img]="clockIcon" [size]="18" />
+        </span>
+        <div>
+          <p class="pickup-label">Opening hours</p>
+          <p class="pickup-value">{{ branch.hours }}</p>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Action Buttons -->
+  <div class="actions">
+    @if (isPendingPayment) {
+      <button class="btn btn-outline" (click)="onCancelOrder()">Cancel order</button>
+      <button class="btn btn-primary" (click)="onProceedToPayment()">Proceed to payment →</button>
+    }
+    @if (isConfirmed) {
+      <button class="btn btn-outline" (click)="onBack()">← Back</button>
+      <button class="btn btn-primary" (click)="onBrowseMore()">Browse more books →</button>
+    }
+  </div>
+
+  @if (isPendingPayment) {
+    <button class="btn btn-ghost full-width" (click)="onBack()">← Back</button>
+  }
+
+</section>

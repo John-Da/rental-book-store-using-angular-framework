@@ -1,0 +1,183 @@
+<div class="flex min-h-screen justify-center">
+  <aside class="w-64 flex-shrink-0">
+    <app-sidebar></app-sidebar>
+  </aside>
+
+  <main class="flex-1 px-16 pb-32">
+    <div class="flex flex-col gap-8 py-8 h-full">
+      <div class="flex flex-row justify-between">
+        <div class="flex flex-row gap-4">
+          @for (item of filters(); track $index) {
+            <button
+              type="button"
+              (click)="setActiveFilter(item)"
+              [style.backgroundColor]="
+                item.isActive ? 'var(--btn-primary-bg)' : 'var(--color-bg-section)'
+              "
+              [style.color]="item.isActive ? 'var(--btn-primary-text)' : 'var(--color-text-body)'"
+              [style.borderColor]="
+                item.isActive ? 'var(--btn-primary-bg)' : 'var(--color-border-strong)'
+              "
+              class="w-fit rounded-sm border px-6 py-1 transition-colors hover:opacity-90"
+            >
+              {{ item.label }}
+            </button>
+          }
+        </div>
+        <div class="relative inline-block">
+          <!-- Button -->
+          <button
+            type="button"
+            (click)="toggleDropdown()"
+            class="flex items-center gap-1 rounded-sm border px-3 py-1 transition-colors hover:opacity-90"
+            style="background-color: var(--btn-primary-bg); color: var(--btn-primary-text)"
+          >
+            <span> Sort by: {{ selectedSort }} </span>
+
+            <span class="material-symbols-outlined"> stat_minus_1 </span>
+          </button>
+
+          <!-- Dropdown -->
+          @if (isDropdownOpen) {
+            <div class="absolute mt-2 w-56 overflow-hidden rounded-md bg-white shadow-lg z-50">
+              @for (option of sortOptions; track option) {
+                <button
+                  type="button"
+                  (click)="selectSort(option)"
+                  class="w-full px-4 py-2 text-left text-black hover:bg-gray-100 last:border-b-0"
+                  style="border-color: var(--color-border)"
+                >
+                  {{ option }}
+                  <hr class="border-gray-300 my-1" />
+                </button>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div
+        class="rounded-sm border bg-[var(--color-bg-page)]"
+        style="border-color: var(--color-border)"
+      >
+        @if (isLoading()) {
+          <div class="flex items-center justify-center gap-3 p-12 text-[var(--color-text-muted)]">
+            <span class="material-symbols-outlined animate-spin">progress_activity</span>
+            <span>Loading...</span>
+          </div>
+        } @else {
+          <table class="w-full border-collapse text-center">
+            <thead>
+              <tr
+                class="border-b text-sm font-bold"
+                style="
+                  background-color: var(--color-bg-section);
+                  border-color: var(--color-border);
+                  color: var(--color-text-body);
+                "
+              >
+                <th class="p-4">Order ID</th>
+                <th class="p-4">Quantity</th>
+                <th class="p-4">Price</th>
+                <th class="p-4">Rented When</th>
+                <th class="p-4">Rental Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (row of filteredData(); track row.id) {
+                <tr
+                  (click)="viewDetail(row)"
+                  class="cursor-pointer border-b text-sm transition-colors hover:bg-[var(--color-bg-section)]"
+                  style="border-color: var(--color-border); color: var(--color-text-body)"
+                >
+                  <td class="text-sm font-bold" style="color: var(--color-text-primary)">
+                    #{{ row.id }}
+                  </td>
+
+                  <td class="p-4">{{ row.items.length }}</td>
+
+                  <td class="p-4 text-[var(--color-primary)]">
+                     {{ row.totalPrice | currency: 'USD' : 'symbol' : '1.2-2' }}
+                  </td>
+
+                  <td class="p-4">
+                     {{ row.rentalDate | date: 'MMMM d, y · h:mm a' }}
+                  </td>
+
+                  <td class="p-4">
+                    <span
+                      [style]="getStatusStyle(row.status)"
+                      class="inline-block rounded-full px-2.5 py-1 text-xs font-semibold capitalize">
+                      {{ row.status }}
+                    </span>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="p-8 text-center text-[var(--color-text-muted)]">
+                    No rental history found.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+
+        @if (totalPages() > 1) {
+          <div class="flex flex-row items-center justify-center gap-1.5 py-4 flex-wrap">
+
+            <!-- Prev -->
+            <button
+              type="button"
+              (click)="goToPage(currentPage() - 1)"
+              [disabled]="currentPage() === 1"
+              aria-label="Previous page"
+              class="flex items-center justify-center h-9 w-9 rounded-md border text-sm
+                    transition-colors hover:bg-[var(--color-bg-section)] disabled:opacity-30"
+              style="border-color: var(--color-border); color: var(--color-text-muted)">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+
+            <!-- Page numbers -->
+            @for (page of pageNumbers(); track page) {
+              @if (page === -1) {
+                <span class="flex items-center justify-center h-9 px-1 text-sm"
+                  style="color: var(--color-text-muted)">…</span>
+              } @else {
+                <button
+                  type="button"
+                  (click)="goToPage(page)"
+                  [attr.aria-current]="page === currentPage() ? 'page' : null"
+                  class="flex items-center justify-center h-9 min-w-9 px-2.5 rounded-md border text-sm
+                        transition-colors hover:bg-[var(--color-bg-section)]"
+                  [style]="page === currentPage()
+                    ? 'background-color: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-bg); font-weight: 500;'
+                    : 'background-color: transparent; color: var(--color-text-body); border-color: var(--color-border);'">
+                  {{ page }}
+                </button>
+              }
+            }
+
+            <!-- Next -->
+            <button
+              type="button"
+              (click)="goToPage(currentPage() + 1)"
+              [disabled]="currentPage() === totalPages()"
+              aria-label="Next page"
+              class="flex items-center justify-center h-9 w-9 rounded-md border text-sm
+                    transition-colors hover:bg-[var(--color-bg-section)] disabled:opacity-30"
+              style="border-color: var(--color-border); color: var(--color-text-muted)">
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+
+            <span class="text-xs ml-1.5" style="color: var(--color-text-muted)">
+              {{ currentPage() }} / {{ totalPages() }} pages
+            </span>
+
+          </div>
+        }
+      </div>
+    </div>
+  </main>
+</div>

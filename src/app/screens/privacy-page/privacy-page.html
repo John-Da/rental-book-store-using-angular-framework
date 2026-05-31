@@ -1,0 +1,173 @@
+<section class="min-h-screen bg-[var(--color-bg-page)]">
+
+  <!-- HERO -->
+  <div class="bg-[var(--color-primary-dark)] text-white">
+    <div class="mx-auto max-w-screen-2xl px-6 lg:px-10 py-24 lg:py-32">
+      <p class="text-xs tracking-[0.25em] uppercase text-white/50 mb-4">Legal</p>
+      <h1 class="font-heading text-4xl lg:text-5xl font-bold text-white leading-tight">
+        Privacy Policy
+      </h1>
+      <p class="mt-4 text-white/60 text-sm max-w-xl leading-7">
+        Last updated: 1 January 2026 &nbsp;·&nbsp; Effective immediately
+      </p>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="mx-auto max-w-screen-2xl px-6 lg:px-10 py-16">
+    <div class="grid gap-10 lg:grid-cols-[200px_1fr]">
+
+      <!-- SIDEBAR -->
+      <aside class="hidden lg:block">
+        <nav class="sticky top-28 space-y-1">
+
+          <button onclick="history.back()"
+                  class="flex items-center gap-2 text-sm
+                         text-[var(--color-text-muted)]
+                         hover:text-[var(--color-text-body)]
+                         transition cursor-pointer mb-6">
+            <i class="fa-solid fa-arrow-left text-xs"></i>
+            Back
+          </button>
+
+          <p class="text-xs uppercase tracking-widest text-[var(--color-text-muted)] mb-4">Sections</p>
+
+          <a [routerLink]="[]" [fragment]="'collection'" [replaceUrl]="true"
+             class="block px-3 py-2 text-sm rounded-sm text-[var(--color-text-body)]
+                    hover:bg-[var(--color-bg-section)] hover:text-[var(--color-primary)]
+                    transition border-l-2 border-transparent hover:border-[var(--color-primary)]">
+            Information We Collect
+          </a>
+          <a [routerLink]="[]" [fragment]="'use'" [replaceUrl]="true"
+             class="block px-3 py-2 text-sm rounded-sm text-[var(--color-text-body)]
+                    hover:bg-[var(--color-bg-section)] hover:text-[var(--color-primary)]
+                    transition border-l-2 border-transparent hover:border-[var(--color-primary)]">
+            How We Use It
+          </a>
+          <a [routerLink]="[]" [fragment]="'sharing'" [replaceUrl]="true"
+             class="block px-3 py-2 text-sm rounded-sm text-[var(--color-text-body)]
+                    hover:bg-[var(--color-bg-section)] hover:text-[var(--color-primary)]
+                    transition border-l-2 border-transparent hover:border-[var(--color-primary)]">
+            Sharing & Disclosure
+          </a>
+          <a [routerLink]="[]" [fragment]="'security'" [replaceUrl]="true"
+             class="block px-3 py-2 text-sm rounded-sm text-[var(--color-text-body)]
+                    hover:bg-[var(--color-bg-section)] hover:text-[var(--color-primary)]
+                    transition border-l-2 border-transparent hover:border-[var(--color-primary)]">
+            Data Security
+          </a>
+          <a [routerLink]="[]" [fragment]="'rights'" [replaceUrl]="true"
+             class="block px-3 py-2 text-sm rounded-sm text-[var(--color-text-body)]
+                    hover:bg-[var(--color-bg-section)] hover:text-[var(--color-primary)]
+                    transition border-l-2 border-transparent hover:border-[var(--color-primary)]">
+            Your Rights
+          </a>
+          <a [routerLink]="[]" [fragment]="'contact'" [replaceUrl]="true"
+             class="block px-3 py-2 text-sm rounded-sm text-[var(--color-text-body)]
+                    hover:bg-[var(--color-bg-section)] hover:text-[var(--color-primary)]
+                    transition border-l-2 border-transparent hover:border-[var(--color-primary)]">
+            Contact Us
+          </a>
+
+        </nav>
+      </aside>
+
+      <!-- BODY -->
+      <div class="space-y-12 text-sm leading-7 text-[var(--color-text-body)]">
+
+        <p>
+          At <strong class="text-[var(--color-text-heading)]">FolioLeaflet</strong>, your privacy matters.
+          This policy explains what personal information we collect, how we use it, and the choices you have
+          regarding your data. By using our platform, you agree to the practices described here.
+        </p>
+
+        <div id="collection" class="space-y-4">
+          <h2 class="font-heading text-xl font-bold text-[var(--color-text-heading)] pb-3 border-b border-[var(--color-border)]">
+            1. Information We Collect
+          </h2>
+          <p>We collect information in the following ways:</p>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="bg-[var(--color-bg-section)] border border-[var(--color-border)] rounded-sm px-5 py-4">
+              <p class="font-semibold text-[var(--color-text-heading)] mb-1.5">Account Information</p>
+              <p class="text-xs leading-6">Name, email address, and password when you create an account.</p>
+            </div>
+            <div class="bg-[var(--color-bg-section)] border border-[var(--color-border)] rounded-sm px-5 py-4">
+              <p class="font-semibold text-[var(--color-text-heading)] mb-1.5">Transaction Data</p>
+              <p class="text-xs leading-6">Rental history, payment receipts, and order details.</p>
+            </div>
+            <div class="bg-[var(--color-bg-section)] border border-[var(--color-border)] rounded-sm px-5 py-4">
+              <p class="font-semibold text-[var(--color-text-heading)] mb-1.5">Usage Data</p>
+              <p class="text-xs leading-6">Pages visited, search queries, and interaction logs to improve our service.</p>
+            </div>
+            <div class="bg-[var(--color-bg-section)] border border-[var(--color-border)] rounded-sm px-5 py-4">
+              <p class="font-semibold text-[var(--color-text-heading)] mb-1.5">Device & Technical Data</p>
+              <p class="text-xs leading-6">IP address, browser type, and operating system for security purposes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="use" class="space-y-4">
+          <h2 class="font-heading text-xl font-bold text-[var(--color-text-heading)] pb-3 border-b border-[var(--color-border)]">
+            2. How We Use Your Information
+          </h2>
+          <p>We use your data to:</p>
+          <ul class="space-y-2 pl-1">
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span>Process and manage your book rentals and payments.</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span>Send transactional emails such as order confirmations and return reminders.</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span>Improve the platform through anonymized usage analytics.</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span>Detect and prevent fraudulent activity or abuse.</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span>Comply with applicable laws and regulations.</li>
+          </ul>
+        </div>
+
+        <div id="sharing" class="space-y-4">
+          <h2 class="font-heading text-xl font-bold text-[var(--color-text-heading)] pb-3 border-b border-[var(--color-border)]">
+            3. Sharing & Disclosure
+          </h2>
+          <p>We do <strong class="text-[var(--color-text-heading)]">not</strong> sell or rent your personal data to third parties. We may share information only in the following limited circumstances:</p>
+          <ul class="space-y-2 pl-1">
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span><span><strong class="text-[var(--color-text-heading)]">Service Providers:</strong> Trusted vendors who help operate our platform (e.g., cloud hosting, email delivery), bound by confidentiality agreements.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span><span><strong class="text-[var(--color-text-heading)]">Legal Requirements:</strong> If required by law, court order, or governmental authority.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span><span><strong class="text-[var(--color-text-heading)]">Business Transfer:</strong> In the event of a merger or acquisition, your data may be transferred as part of that transaction.</span></li>
+          </ul>
+        </div>
+
+        <div id="security" class="space-y-4">
+          <h2 class="font-heading text-xl font-bold text-[var(--color-text-heading)] pb-3 border-b border-[var(--color-border)]">
+            4. Data Security
+          </h2>
+          <p>We implement industry-standard security measures including encrypted data storage, HTTPS, and regular security audits. However, no system is completely immune to risk. We encourage you to use a strong, unique password and to log out after each session.</p>
+        </div>
+
+        <div id="rights" class="space-y-4">
+          <h2 class="font-heading text-xl font-bold text-[var(--color-text-heading)] pb-3 border-b border-[var(--color-border)]">
+            5. Your Rights
+          </h2>
+          <p>You have the right to:</p>
+          <ul class="space-y-2 pl-1">
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span>Access the personal data we hold about you.</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span>Request correction of inaccurate or incomplete data.</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span>Request deletion of your account and associated data.</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)] shrink-0"></span>Opt out of non-essential communications at any time.</li>
+          </ul>
+          <p>To exercise any of these rights, please contact us using the details below.</p>
+        </div>
+
+        <div id="contact" class="space-y-4">
+          <h2 class="font-heading text-xl font-bold text-[var(--color-text-heading)] pb-3 border-b border-[var(--color-border)]">
+            6. Contact Us
+          </h2>
+          <p>If you have any questions about this Privacy Policy, please reach out:</p>
+          <div class="bg-[var(--color-bg-section)] border border-[var(--color-border)] rounded-sm px-6 py-5 space-y-2">
+            <p><strong class="text-[var(--color-text-heading)]">FolioLeaflet Co., Ltd.</strong></p>
+            <p>Bangkok, Thailand</p>
+            <p><a href="mailto:hello@folioleaflet.com" class="text-[var(--color-primary)] hover:underline">hello@folioleaflet.com</a></p>
+            <p>+66 84-128-2392</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</section>

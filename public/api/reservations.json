@@ -1,0 +1,137 @@
+[
+    {
+        "id": 1,
+        "bookId": 41,
+        "memberId": 5,
+        "reservedAt": "2026-05-11T00:00:00Z",
+        "expiresAt": "2026-05-18T00:00:00Z",
+        "status": "expired",
+        "notifiedAt": null
+    },
+    {
+        "id": 2,
+        "bookId": 4,
+        "memberId": 12,
+        "reservedAt": "2026-05-03T00:00:00Z",
+        "expiresAt": "2026-05-10T00:00:00Z",
+        "status": "fulfilled",
+        "notifiedAt": "2026-05-04T08:00:00Z"
+    },
+    {
+        "id": 3,
+        "bookId": 32,
+        "memberId": 6,
+        "reservedAt": "2026-05-16T00:00:00Z",
+        "expiresAt": "2026-05-23T00:00:00Z",
+        "status": "fulfilled",
+        "notifiedAt": "2026-05-19T08:00:00Z"
+    },
+    {
+        "id": 4,
+        "bookId": 22,
+        "memberId": 8,
+        "reservedAt": "2026-04-22T00:00:00Z",
+        "expiresAt": "2026-04-29T00:00:00Z",
+        "status": "expired",
+        "notifiedAt": null
+    },
+    {
+        "id": 5,
+        "bookId": 60,
+        "memberId": 11,
+        "reservedAt": "2026-04-22T00:00:00Z",
+        "expiresAt": "2026-04-29T00:00:00Z",
+        "status": "pending",
+        "notifiedAt": null
+    },
+    {
+        "id": 6,
+        "bookId": 18,
+        "memberId": 4,
+        "reservedAt": "2026-05-17T00:00:00Z",
+        "expiresAt": "2026-05-24T00:00:00Z",
+        "status": "pending",
+        "notifiedAt": null
+    },
+    {
+        "id": 7,
+        "bookId": 19,
+        "memberId": 11,
+        "reservedAt": "2026-04-29T00:00:00Z",
+        "expiresAt": "2026-05-06T00:00:00Z",
+        "status": "fulfilled",
+        "notifiedAt": "2026-05-01T08:00:00Z"
+    },
+    {
+        "id": 8,
+        "bookId": 46,
+        "memberId": 13,
+        "reservedAt": "2026-04-26T00:00:00Z",
+        "expiresAt": "2026-05-03T00:00:00Z",
+        "status": "pending",
+        "notifiedAt": null
+    },
+    {
+        "id": 9,
+        "bookId": 39,
+        "memberId": 15,
+        "reservedAt": "2026-05-19T00:00:00Z",
+        "expiresAt": "2026-05-26T00:00:00Z",
+        "status": "pending",
+        "notifiedAt": null
+    },
+    {
+        "id": 10,
+        "bookId": 36,
+        "memberId": 15,
+        "reservedAt": "2026-05-02T00:00:00Z",
+        "expiresAt": "2026-05-09T00:00:00Z",
+        "status": "fulfilled",
+        "notifiedAt": "2026-05-05T08:00:00Z"
+    },
+    {
+        "id": 11,
+        "bookId": 58,
+        "memberId": 3,
+        "reservedAt": "2026-04-26T00:00:00Z",
+        "expiresAt": "2026-05-03T00:00:00Z",
+        "status": "pending",
+        "notifiedAt": null
+    },
+    {
+        "id": 12,
+        "bookId": 47,
+        "memberId": 1,
+        "reservedAt": "2026-05-14T00:00:00Z",
+        "expiresAt": "2026-05-21T00:00:00Z",
+        "status": "expired",
+        "notifiedAt": null
+    },
+    {
+        "id": 13,
+        "bookId": 47,
+        "memberId": 14,
+        "reservedAt": "2026-05-13T00:00:00Z",
+        "expiresAt": "2026-05-20T00:00:00Z",
+        "status": "expired",
+        "notifiedAt": null
+    },
+    {
+        "id": 14,
+        "bookId": 39,
+        "memberId": 14,
+        "reservedAt": "2026-04-26T00:00:00Z",
+        "expiresAt": "2026-05-03T00:00:00Z",
+        "status": "pending",
+        "notifiedAt": null
+    },
+    {
+        "id": 15,
+        "bookId": 43,
+        "memberId": 2,
+        "reservedAt": "2026-05-18T00:00:00Z",
+        "expiresAt": "2026-05-25T00:00:00Z",
+        "status": "fulfilled",
+        "notifiedAt": "2026-05-21T08:00:00Z"
+    }
+]

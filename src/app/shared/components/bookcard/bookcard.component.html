@@ -1,0 +1,73 @@
+<div 
+  class="book-card 
+  group overflow-hidden border border-zinc-200 
+  bg-white min-w-[148px] rounded-xl
+">
+
+  <!-- IMAGE -->
+  <div 
+    class="relative aspect-[3/4] overflow-hidden"
+  >
+    <img
+      [src]="book().imageUrl"
+      [alt]="book().title"
+      class="h-full w-full object-cover transition-transform duration-400 group-hover:scale-105"
+    >
+    <!-- OVERLAY -->
+    <div class="absolute inset-0 flex items-end justify-center pb-3.5
+                bg-gradient-to-t from-black/65 via-black/5 to-transparent
+                opacity-0 transition-opacity duration-250 group-hover:opacity-100">
+      <button 
+      (click)="addToCart($event, book().id)"
+      [disabled]="isAdding()"
+      class="rounded-full bg-white px-4 py-1.5 text-xs font-medium text-black
+                    transition-transform duration-150 hover:scale-105">
+        {{ book().quantity === 0 ? 'Unavailable' : isAdding() ? 'Adding...' : 'Add to cart' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- INFO -->
+  <div 
+    (click)="gotodetail(book())"
+    class="flex flex-col gap-1 p-3"
+  >
+
+    <!-- publication year: 1 line -->
+    <span class="text-[10px] uppercase tracking-wider font-medium truncate" style="color:#8B6F47">
+      {{ book().publicationYear }}
+    </span>
+
+    <!-- title: always 2 lines tall -->
+    <h2 class="text-[13px] font-light leading-snug text-zinc-900
+              overflow-hidden
+              [display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical]"
+        style="min-height: calc(13px * 1.375 * 2)">
+      {{ book().title }}
+    </h2>
+
+    <!-- author: 1 line -->
+    <span class="text-[11px] text-zinc-500 truncate">by {{ book().author }}</span>
+
+    <!-- RATING -->
+    <div class="flex items-center gap-1.5 mt-0.5">
+      <div class="rating-container relative inline-block text-[11px] leading-none">
+        <div class="stars-empty text-zinc-300 whitespace-nowrap">
+          @for (star of stars; track $index) { <i class="fa-regular fa-star"></i> }
+        </div>
+        <div class="stars-filled absolute left-0 top-0 overflow-hidden whitespace-nowrap text-yellow-400"
+            [style.width]="ratingPercent">
+          @for (star of stars; track $index) { <i class="fa-solid fa-star"></i> }
+        </div>
+      </div>
+      <span class="text-[11px] text-zinc-500">{{ book().rating }}</span>
+    </div>
+
+    <!-- PRICE -->
+    <div class="flex items-baseline gap-1.5 mt-1">
+      <span class="text-[15px] font-medium text-zinc-900">$ {{ book().dailyRentalPrice }}</span>
+    </div>
+
+  </div>
+
+</div>

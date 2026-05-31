@@ -1,0 +1,57 @@
+@if (isLoading()) {
+  <app-loading></app-loading>
+} @else {
+  <div class="px-8 py-4">
+    <header>
+      <button routerLink="/history" class="flex items-center" style="color: var(--color-text-body)">
+        <span class="material-symbols-outlined">arrow_back_ios</span>
+        <h3>back</h3>
+      </button>
+    </header>
+
+    <app-order-layout
+      [isLoading]="isLoading()"
+      [order]="order()!"
+      [details]="details"
+      [title]="layoutConfig().title"
+      [subtitle]="layoutConfig().subtitle"
+      [icon]="layoutConfig().icon"
+      [iconBg]="layoutConfig().iconBg"
+      [iconColor]="layoutConfig().iconColor"
+      [showRentalStatus]="layoutConfig().showRentalStatus"
+      (bookClick)="viewDetail($event)"
+    >
+      @if (isPaid()) {
+        <div class="flex w-full flex-col gap-2">
+          <button
+            type="button"
+            routerLink="/books"
+            class="flex w-full items-center justify-center gap-2 rounded-sm px-12 py-4"
+            style="background-color: var(--btn-primary-bg); color: var(--btn-primary-text)"
+          >
+            <span class="font-bold">Browse more books</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+      } @else {
+        <div class="flex w-full flex-row items-center gap-2">
+          <button
+            type="button"
+            (click)="openCancelModal()"
+            class="flex w-full items-center justify-center gap-2 rounded-sm border px-12 py-4"
+          >
+            Cancel orders
+          </button>
+          <button
+            type="button"
+            (click)="proceedToPayment()"
+            class="flex w-full items-center justify-center gap-2 rounded-sm px-12 py-4"
+            style="background-color: var(--btn-primary-bg); color: var(--btn-primary-text)"
+          >
+            Proceed to payment
+          </button>
+        </div>
+      }
+    </app-order-layout>
+  </div>
+}

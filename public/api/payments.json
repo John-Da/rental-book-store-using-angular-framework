@@ -1,0 +1,112 @@
+[
+    {
+        "id": 1,
+        "rentalId": 1,
+        "memberId": 6,
+        "amount": 3.75,
+        "type": "rental",
+        "method": "card",
+        "paidAt": "2026-02-24T00:00:00Z",
+        "processedByAdminId": 3,
+        "note": "Paid on return"
+    },
+    {
+        "id": 2,
+        "rentalId": 3,
+        "memberId": 13,
+        "amount": 10.5,
+        "type": "rental",
+        "method": "QR_code",
+        "paidAt": "2026-04-10T00:00:00Z",
+        "processedByAdminId": 3,
+        "note": "Paid on return"
+    },
+    {
+        "id": 3,
+        "rentalId": 9,
+        "memberId": 6,
+        "amount": 12.25,
+        "type": "rental",
+        "method": "card",
+        "paidAt": "2026-03-23T00:00:00Z",
+        "processedByAdminId": 1,
+        "note": "Paid on return"
+    },
+    {
+        "id": 4,
+        "rentalId": 11,
+        "memberId": 8,
+        "amount": 12.5,
+        "type": "rental",
+        "method": "cash",
+        "paidAt": "2026-05-01T00:00:00Z",
+        "processedByAdminId": 3,
+        "note": "Paid on return"
+    },
+    {
+        "id": 5,
+        "rentalId": 15,
+        "memberId": 6,
+        "amount": 17.5,
+        "type": "rental",
+        "method": "QR_code",
+        "paidAt": "2026-03-26T00:00:00Z",
+        "processedByAdminId": 2,
+        "note": "Paid on return"
+    },
+    {
+        "id": 6,
+        "rentalId": 22,
+        "memberId": 4,
+        "amount": 28.0,
+        "type": "rental",
+        "method": "card",
+        "paidAt": "2026-03-23T00:00:00Z",
+        "processedByAdminId": 2,
+        "note": "Paid on return"
+    },
+    {
+        "id": 7,
+        "rentalId": 30,
+        "memberId": 5,
+        "amount": 10.0,
+        "type": "rental",
+        "method": "QR_code",
+        "paidAt": "2026-04-01T00:00:00Z",
+        "processedByAdminId": 3,
+        "note": "Paid on return"
+    },
+    {
+        "id": 8,
+        "rentalId": 31,
+        "memberId": 13,
+        "amount": 12.25,
+        "type": "rental",
+        "method": "card",
+        "paidAt": "2026-03-29T00:00:00Z",
+        "processedByAdminId": 2,
+        "note": "Paid on return"
+    },
+    {
+        "id": 9,
+        "rentalId": 33,
+        "memberId": 8,
+        "amount": 7.0,
+        "type": "rental",
+        "method": "cash",
+        "paidAt": "2026-02-25T00:00:00Z",
+        "processedByAdminId": 1,
+        "note": "Paid on return"
+    },
+    {
+        "id": 10,
+        "rentalId": 40,
+        "memberId": 14,
+        "amount": 8.0,
+        "type": "rental",
+        "method": "bank_transfer",
+        "paidAt": "2026-03-27T00:00:00Z",
+        "processedByAdminId": 2,
+        "note": "Paid on return"
+    }
+]

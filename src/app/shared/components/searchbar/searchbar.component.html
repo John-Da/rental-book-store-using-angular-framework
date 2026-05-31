@@ -1,0 +1,68 @@
+<div
+    class="
+        searchbarbox-container
+        flex items-center
+        w-full max-w-2xl
+        rounded-xl
+        border border-zinc-200
+        bg-white
+        shadow-sm
+        transition-all duration-200
+        focus-within:border-[var(--btn-secondary-border)]
+        focus-within:shadow-md
+        overflow-hidden
+    "
+>
+    <!-- Search Icon -->
+    <div class="pl-4 text-zinc-400">
+        <i class="fa-solid fa-search text-sm"></i>
+    </div>
+
+    <!-- Input -->
+    <input
+        type="text"
+        placeholder="Search by Title, Author or ISBN"
+        [(ngModel)]="searchQuery"
+        (keydown)="onKeydown($event)"
+        class="
+            flex-1
+            bg-transparent
+            px-3 py-3
+            text-sm text-zinc-700
+            placeholder:text-zinc-400
+            border-none
+            focus:outline-none
+            focus:ring-0
+            focus:border-none
+            focus:shadow-none
+        "
+    />
+
+    @if (searchQuery()) {
+        <button
+            (click)="onClear()"
+            class="bg-zinc-600 text-zinc-100 px-[4px] py-[6px]
+            flex items-center justify-center mr-2
+            rounded-2xl hover:bg-zinc-500 transition-colors"
+            aria-label="Clear search"
+        >
+            <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+    }
+
+    <!-- Button -->
+    <button
+        (click)="onSearch()"
+        class="
+            h-full
+            bg-[var(--btn-primary-bg)]
+            px-5 py-3
+            text-sm font-medium text-[var(--btn-primary-text)]
+            transition-colors duration-200
+            hover:bg-[var(--btn-primary-hover)]
+        "
+    >
+        Search
+    </button>
+
+</div>

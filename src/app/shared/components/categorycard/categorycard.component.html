@@ -1,0 +1,8 @@
+<button
+  type="button"
+  (click)="selected.emit(bookCate())"
+  class="cat-card"
+>
+  <i class="fa-solid fa-{{ icon() }}" aria-hidden="true"></i>
+  <span>{{ bookCate().name }}</span>
+</button>

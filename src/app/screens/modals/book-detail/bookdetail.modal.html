@@ -1,0 +1,172 @@
+@switch (bookState()){
+
+    @case ('loading') {
+        <app-loading></app-loading>
+    }
+
+    @case('not-found') {
+        <app-page404></app-page404>
+    }
+
+    @case ('found'){
+        <div class="bookdetail-container">
+
+            <section class="px-3 lg:px-12 mx-auto w-full max-w-screen-2xl">
+                <nav class="breadcrumb flex gap-[6px] py-8 items-center border-b-[1px] border-b-[var(--color-border)]">
+                    <a href="/">home</a>
+                    <span class="sep"><i class="fa-solid fa-angle-right"></i></span>
+                    <a href="/books">books</a>
+                    <span class="sep"><i class="fa-solid fa-angle-right"></i></span>
+                    <span class="crumb-current">{{ bookData()?.title }}</span>
+                </nav>
+
+                <!-- Main layout -->
+                <div class="contents-container">
+
+                    <!-- LEFT: Cover -->
+                    <div class="left-content">
+                        <div class="image-wrapper">
+                        <img [src]="bookData()?.imageUrl" [alt]="bookData()?.title">
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Info -->
+                    <div class="right-content">
+
+                        <!-- Category chip -->
+                        @if (bookData()?.category?.name) {
+                        <span class="category-tag">{{ bookData()?.category?.name }}</span>
+                        }
+
+                        <!-- Title -->
+                        <h1 class="book-title">{{ bookData()?.title }}</h1>
+
+                        <!-- Author / year -->
+                        <div class="author-row">
+                            <span>by</span>
+                            <span class="author-name">{{ bookData()?.author }}</span>
+                            @if (bookData()?.category?.name) {
+                                <span class="dot">·</span>
+                                <span>{{ bookData()?.category?.name }}</span>
+                            }
+                            <span class="dot">·</span>
+                            <span>{{ bookData()?.publicationYear }}</span>
+                        </div>
+
+                        <!-- Rating + meta chips -->
+                        <div class="meta-row">
+
+                        <!-- Stars (unchanged) -->
+                        <div class="stars-block">
+                            <div class="flex items-center gap-1.5 mt-0.5">
+                                <div class="rating-container relative inline-block text-[11px] leading-none">
+                                    <div class="stars-empty text-zinc-300 whitespace-nowrap">
+                                    @for (star of stars; track $index) { <i class="fa-regular fa-star"></i> }
+                                    </div>
+                                    <div class="stars-filled absolute left-0 top-0 overflow-hidden whitespace-nowrap text-yellow-400"
+                                        [style.width]="ratingPercent">
+                                    @for (star of stars; track $index) { <i class="fa-solid fa-star"></i> }
+                                    </div>
+                                </div>
+                                <span class="text-[14px] text-zinc-500">{{ bookData()?.rating }}</span>
+                            </div>
+                        </div>
+
+                        <!-- Availability chip -->
+                        <div class="meta-pill">
+                            <span class="avail-dot"></span>
+                            Available: <span class="pill-val">{{ bookData()?.quantity }}</span>
+                        </div>
+
+                        <!-- ISBN chip -->
+                        <div class="meta-pill">
+                            ISBN: <span class="pill-val">{{ bookData()?.isbn }}</span>
+                        </div>
+
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <!-- Price -->
+                        <div class="price-row">
+                            <span class="price-sign">$</span>
+                            <span class="price-num">{{ bookData()?.dailyRentalPrice }}</span>
+                            <span class="price-per">/ day</span>
+                        </div>
+
+                        <!-- Duration selector -->
+                        <p class="section-label">Rental duration</p>
+                        <div class="duration-grid">
+                        @for (option of rentalOptions; track option.days) {
+                            <button
+                                class="dur-btn"
+                                [class.active]="selectedOption.days === option.days"
+                                (click)="selectOption(option)"
+                            >
+                                <span class="days">{{ option.days }} days</span>
+                                <span class="sub-price">${{ option.price.toFixed(2) }}</span>
+                            </button>
+                        }
+                        </div>
+
+                        <!-- Quantity + Total -->
+                        <p class="section-label">Quantity</p>
+                        <div class="qty-total-row">
+                            <div class="qty-stepper">
+                                <button class="qty-btn" (click)="decreaseQty()">−</button>
+                                <span class="qty-val">{{ quantity }}</span>
+                                <button class="qty-btn" (click)="increaseQty()" [disabled]="isMaxQty">+</button>
+                            </div>
+                            <div class="total-box">
+                                <span class="total-label">Total</span>
+                                <span class="total-val">$ {{ total.toFixed(2) }}</span>
+                            </div>
+                            </div>
+
+                            <div class="stock-message">
+                            @if (remainingStock <= 3 && remainingStock > 0) {
+                                <span class="text-[12px] text-[var(--color-warning-text)]">
+                                Only {{ remainingStock }} left!
+                                </span>
+                            } @else if (isMaxQty) {
+                                <span class="text-[12px] text-[var(--color-overdue-text)]">Max quantity reached</span>
+                            }
+                        </div>
+
+                        <!-- CTAs -->
+                        <div class="cta-row">
+                            <button
+                                (click)="addToCart($event, bookData()!.id)"
+                                [disabled]="isAdding() || bookData()!.quantity === 0"
+                                class="btn-cart btn-secondary">
+                                {{ bookData()!.quantity === 0 ? 'Unavailable' : isAdding() ? 'Adding...' : 'Add to cart' }}
+                            </button>
+                            <button class="btn-rent btn-primary" 
+                            [disabled]="bookData()!.quantity === 0"
+                            (click)="$event.stopPropagation(); rentBookNow()">
+                                Rent now
+                            </button>
+                        </div>
+
+                        <p class="isbn-note">Free returns · Auto-expires at end of rental · Digital receipt via email</p>
+
+                        <!-- Description -->
+                        <div class="desc-section">
+                            <p class="desc-label">Overview</p>
+                            <p class="desc-text" [class.expanded]="descExpanded">
+                                {{ bookData()?.description }}
+                            </p>
+                            <button class="see-more" (click)="toggleDesc()">
+                                {{ descExpanded ? 'See less' : 'See more' }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bookcardlist mx-auto w-full max-w-screen-2xl px-6 py-24">
+                <app-bookcardlist [listName]="'You may also like'" [bookId]="bookData()?.id" />
+            </section>
+        </div>
+    }
+}

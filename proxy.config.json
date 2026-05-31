@@ -1,0 +1,9 @@
+{
+    "/api": {
+        "target": "https://book-rental-api-production-a3c8.up.railway.app",
+        "secure": true,
+        "changeOrigin": true,
+        "logLevel": "debug",
+        "cookieDomainRewrite": "localhost"
+    }
+}

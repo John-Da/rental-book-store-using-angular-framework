@@ -1,0 +1,49 @@
+<div class="flex flex-col gap-4 p-6" style="max-width: 440px">
+  <div
+    class="flex h-12 w-12 items-center justify-center rounded-full"
+    style="background-color: var(--color-warning-bg)"
+  >
+    <span class="material-symbols-outlined" style="color: var(--color-warning-text)">
+      pending_actions
+    </span>
+  </div>
+
+  <div>
+    <h3 class="text-lg font-bold" style="color: var(--color-text-primary)">
+      Too many pending payments
+    </h3>
+    <p class="mt-1 text-sm" style="color: var(--color-text-muted)">
+      You have
+      <strong style="color: var(--color-text-body)"
+        >{{ data.pendingCount }} pending payment{{ data.pendingCount > 1 ? 's' : '' }}</strong
+      >. Please complete them before placing a new order.
+    </p>
+  </div>
+
+  <div class="flex flex-col gap-2 pt-1">
+    @if (data.pendingCount >= 2) {
+      <button
+        type="button"
+        (click)="goToHistory()"
+        class="flex w-full items-center justify-center gap-2 rounded-sm px-4 py-2 text-sm font-semibold"
+        style="
+          background-color: var(--color-warning-bg);
+          color: var(--color-warning-text);
+          border: 1px solid var(--color-warning-text);
+        "
+      >
+        <span class="material-symbols-outlined text-sm">history</span>
+        View all pending payments
+      </button>
+    }
+
+    <button
+      type="button"
+      (click)="cancel()"
+      class="flex w-full items-center justify-center rounded-sm border px-4 py-2 text-sm font-semibold"
+      style="border-color: var(--color-border); color: var(--color-text-body)"
+    >
+      Cancel
+    </button>
+  </div>
+</div>

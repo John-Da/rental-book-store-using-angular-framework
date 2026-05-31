@@ -1,0 +1,344 @@
+<section class="min-h-screen bg-[var(--color-bg-page)]">
+
+    <!-- HERO -->
+    <div class="bg-[var(--color-primary-dark)] text-white">
+        <!-- ใส่ใต้ closing tag ของ hero div -->
+        <div class="mx-auto max-w-screen-2xl px-6 lg:px-10 py-24 lg:py-32">
+            <p class="text-xs tracking-[0.25em] uppercase text-white/50 mb-4">Help Center</p>
+            <h1 class="font-heading text-4xl lg:text-5xl font-bold text-white leading-tight">
+                Frequently Asked<br>Questions
+            </h1>
+            <p class="mt-4 text-white/60 text-sm max-w-xl leading-7">
+                Everything you need to know about renting books on FolioLeaflet. Can't find what you're looking for?
+                <a href="#" class="text-white underline underline-offset-4 hover:text-white/80 transition">Contact
+                    us</a>.
+            </p>
+        </div>
+    </div>
+    <div class="mx-auto max-w-screen-2xl px-6 lg:px-10 pt-8 pb-2">
+    </div>
+
+    <!-- CONTENT -->
+    <div class="mx-auto max-w-screen-2xl px-6 lg:px-10 py-16">
+        <div class="grid gap-10 lg:grid-cols-[200px_1fr]">
+            <!-- SIDEBAR -->
+            <aside class="hidden lg:block">
+                <nav class="sticky top-28 space-y-1">
+
+                    <!-- BACK BUTTON -->
+                    <button onclick="history.back()" class="flex items-center gap-2 text-sm
+               text-[var(--color-text-muted)]
+               hover:text-[var(--color-text-body)]
+               transition cursor-pointer mb-6">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                        Back
+                    </button>
+
+                    <p class="text-xs uppercase tracking-widest text-[var(--color-text-muted)] mb-4">Categories</p>
+
+                    <a [routerLink]="[]" fragment="general" [replaceUrl]="true" class="block px-3 py-2 text-sm rounded-sm
+              text-[var(--color-text-body)]
+              hover:bg-[var(--color-bg-section)]
+              hover:text-[var(--color-primary)]
+              transition border-l-2 border-transparent
+              hover:border-[var(--color-primary)]">
+                        General
+                    </a>
+                    <a [routerLink]="[]" fragment="rental" [replaceUrl]="true" class="block px-3 py-2 text-sm rounded-sm
+              text-[var(--color-text-body)]
+              hover:bg-[var(--color-bg-section)]
+              hover:text-[var(--color-primary)]
+              transition border-l-2 border-transparent
+              hover:border-[var(--color-primary)]">
+                        Rental & Returns
+                    </a>
+                    <a [routerLink]="[]" fragment="payment" [replaceUrl]="true" class="block px-3 py-2 text-sm rounded-sm
+              text-[var(--color-text-body)]
+              hover:bg-[var(--color-bg-section)]
+              hover:text-[var(--color-primary)]
+              transition border-l-2 border-transparent
+              hover:border-[var(--color-primary)]">
+                        Payment
+                    </a>
+                    <a [routerLink]="[]" fragment="account" [replaceUrl]="true" class="block px-3 py-2 text-sm rounded-sm
+              text-[var(--color-text-body)]
+              hover:bg-[var(--color-bg-section)]
+              hover:text-[var(--color-primary)]
+              transition border-l-2 border-transparent
+              hover:border-[var(--color-primary)]">
+                        Account
+                    </a>
+
+                </nav>
+            </aside>
+
+            <!-- FAQ LIST -->
+            <div class="space-y-14">
+
+                <!-- General -->
+                <div id="general">
+                    <h2 class="font-heading text-xl font-bold text-[var(--color-text-heading)] mb-6 pb-3
+                     border-b border-[var(--color-border)]">
+                        General
+                    </h2>
+                    <div class="space-y-4">
+
+                        <details class="group bg-[var(--color-bg-section)]
+                            border border-[var(--color-border)]
+                            rounded-sm overflow-hidden">
+                            <summary class="flex items-center justify-between
+                              px-6 py-4 cursor-pointer
+                              text-sm font-medium text-[var(--color-text-heading)]
+                              hover:bg-[var(--color-bg-page)] transition
+                              list-none">
+                                What is FolioLeaflet?
+                                <i class="fa-solid fa-chevron-down text-xs text-[var(--color-text-muted)]
+                           transition-transform group-open:rotate-180"></i>
+                            </summary>
+                            <div class="px-6 pb-5 text-sm leading-7 text-[var(--color-text-body)]
+                          border-t border-[var(--color-border)]">
+                                FolioLeaflet is a modern digital library platform that lets you rent physical and
+                                digital books
+                                at affordable prices. Our mission is to make reading accessible to everyone.
+                            </div>
+                        </details>
+
+                        <details class="group bg-[var(--color-bg-section)]
+                            border border-[var(--color-border)]
+                            rounded-sm overflow-hidden">
+                            <summary class="flex items-center justify-between
+                              px-6 py-4 cursor-pointer
+                              text-sm font-medium text-[var(--color-text-heading)]
+                              hover:bg-[var(--color-bg-page)] transition
+                              list-none">
+                                Do I need to create an account to browse books?
+                                <i class="fa-solid fa-chevron-down text-xs text-[var(--color-text-muted)]
+                           transition-transform group-open:rotate-180"></i>
+                            </summary>
+                            <div class="px-6 pb-5 text-sm leading-7 text-[var(--color-text-body)]
+                          border-t border-[var(--color-border)]">
+                                You can browse our full catalog without an account. However, you'll need to sign up and
+                                log in
+                                to rent books, save favorites, or view your rental history.
+                            </div>
+                        </details>
+
+                        <details class="group bg-[var(--color-bg-section)]
+                            border border-[var(--color-border)]
+                            rounded-sm overflow-hidden">
+                            <summary class="flex items-center justify-between
+                              px-6 py-4 cursor-pointer
+                              text-sm font-medium text-[var(--color-text-heading)]
+                              hover:bg-[var(--color-bg-page)] transition
+                              list-none">
+                                Is FolioLeaflet available outside Thailand?
+                                <i class="fa-solid fa-chevron-down text-xs text-[var(--color-text-muted)]
+                           transition-transform group-open:rotate-180"></i>
+                            </summary>
+                            <div class="px-6 pb-5 text-sm leading-7 text-[var(--color-text-body)]
+                          border-t border-[var(--color-border)]">
+                                Currently FolioLeaflet operates within Thailand only. We are working on expanding our
+                                services
+                                to other regions in Southeast Asia in the near future.
+                            </div>
+                        </details>
+
+                    </div>
+                </div>
+
+                <!-- Rental & Returns -->
+                <div id="rental">
+                    <h2 class="font-heading text-xl font-bold text-[var(--color-text-heading)] mb-6 pb-3
+                     border-b border-[var(--color-border)]">
+                        Rental & Returns
+                    </h2>
+                    <div class="space-y-4">
+
+                        <details class="group bg-[var(--color-bg-section)]
+                            border border-[var(--color-border)]
+                            rounded-sm overflow-hidden">
+                            <summary class="flex items-center justify-between
+                              px-6 py-4 cursor-pointer
+                              text-sm font-medium text-[var(--color-text-heading)]
+                              hover:bg-[var(--color-bg-page)] transition
+                              list-none">
+                                How long can I rent a book?
+                                <i class="fa-solid fa-chevron-down text-xs text-[var(--color-text-muted)]
+                           transition-transform group-open:rotate-180"></i>
+                            </summary>
+                            <div class="px-6 pb-5 text-sm leading-7 text-[var(--color-text-body)]
+                          border-t border-[var(--color-border)]">
+                                Standard rental periods are 7, 14, or 30 days depending on the book and plan you choose.
+                                You can extend your rental before the due date from your profile page.
+                            </div>
+                        </details>
+
+                        <details class="group bg-[var(--color-bg-section)]
+                            border border-[var(--color-border)]
+                            rounded-sm overflow-hidden">
+                            <summary class="flex items-center justify-between
+                              px-6 py-4 cursor-pointer
+                              text-sm font-medium text-[var(--color-text-heading)]
+                              hover:bg-[var(--color-bg-page)] transition
+                              list-none">
+                                What happens if I return a book late?
+                                <i class="fa-solid fa-chevron-down text-xs text-[var(--color-text-muted)]
+                           transition-transform group-open:rotate-180"></i>
+                            </summary>
+                            <div class="px-6 pb-5 text-sm leading-7 text-[var(--color-text-body)]
+                          border-t border-[var(--color-border)]">
+                                A late fee of ฿5 per day will be applied after the due date. You will receive an email
+                                reminder
+                                3 days before your rental expires to avoid any additional charges.
+                            </div>
+                        </details>
+
+                        <details class="group bg-[var(--color-bg-section)]
+                            border border-[var(--color-border)]
+                            rounded-sm overflow-hidden">
+                            <summary class="flex items-center justify-between
+                              px-6 py-4 cursor-pointer
+                              text-sm font-medium text-[var(--color-text-heading)]
+                              hover:bg-[var(--color-bg-page)] transition
+                              list-none">
+                                Can I cancel a rental after placing an order?
+                                <i class="fa-solid fa-chevron-down text-xs text-[var(--color-text-muted)]
+                           transition-transform group-open:rotate-180"></i>
+                            </summary>
+                            <div class="px-6 pb-5 text-sm leading-7 text-[var(--color-text-body)]
+                          border-t border-[var(--color-border)]">
+                                Cancellations are allowed within 24 hours of placing your order, provided the book has
+                                not yet
+                                been dispatched. After dispatch, cancellations are not possible. Please contact our
+                                support team
+                                for assistance.
+                            </div>
+                        </details>
+
+                    </div>
+                </div>
+
+                <!-- Payment -->
+                <div id="payment">
+                    <h2 class="font-heading text-xl font-bold text-[var(--color-text-heading)] mb-6 pb-3
+                     border-b border-[var(--color-border)]">
+                        Payment
+                    </h2>
+                    <div class="space-y-4">
+
+                        <details class="group bg-[var(--color-bg-section)]
+                            border border-[var(--color-border)]
+                            rounded-sm overflow-hidden">
+                            <summary class="flex items-center justify-between
+                              px-6 py-4 cursor-pointer
+                              text-sm font-medium text-[var(--color-text-heading)]
+                              hover:bg-[var(--color-bg-page)] transition
+                              list-none">
+                                What payment methods are accepted?
+                                <i class="fa-solid fa-chevron-down text-xs text-[var(--color-text-muted)]
+                           transition-transform group-open:rotate-180"></i>
+                            </summary>
+                            <div class="px-6 pb-5 text-sm leading-7 text-[var(--color-text-body)]
+                          border-t border-[var(--color-border)]">
+                                We currently accept bank transfers via QR code (PromptPay). Additional payment methods
+                                such as
+                                credit/debit cards and e-wallets are coming soon.
+                            </div>
+                        </details>
+
+                        <details class="group bg-[var(--color-bg-section)]
+                            border border-[var(--color-border)]
+                            rounded-sm overflow-hidden">
+                            <summary class="flex items-center justify-between
+                              px-6 py-4 cursor-pointer
+                              text-sm font-medium text-[var(--color-text-heading)]
+                              hover:bg-[var(--color-bg-page)] transition
+                              list-none">
+                                How do I get a refund?
+                                <i class="fa-solid fa-chevron-down text-xs text-[var(--color-text-muted)]
+                           transition-transform group-open:rotate-180"></i>
+                            </summary>
+                            <div class="px-6 pb-5 text-sm leading-7 text-[var(--color-text-body)]
+                          border-t border-[var(--color-border)]">
+                                Refunds are processed within 3–5 business days back to your original payment method.
+                                To request a refund, please contact us at
+                                <a href="mailto:hello@folioleaflet.com"
+                                    class="text-[var(--color-primary)] hover:underline">
+                                    hello@folioleaflet.com
+                                </a>.
+                            </div>
+                        </details>
+
+                    </div>
+                </div>
+
+                <!-- Account -->
+                <div id="account">
+                    <h2 class="font-heading text-xl font-bold text-[var(--color-text-heading)] mb-6 pb-3
+                     border-b border-[var(--color-border)]">
+                        Account
+                    </h2>
+                    <div class="space-y-4">
+
+                        <details class="group bg-[var(--color-bg-section)]
+                            border border-[var(--color-border)]
+                            rounded-sm overflow-hidden">
+                            <summary class="flex items-center justify-between
+                              px-6 py-4 cursor-pointer
+                              text-sm font-medium text-[var(--color-text-heading)]
+                              hover:bg-[var(--color-bg-page)] transition
+                              list-none">
+                                How do I reset my password?
+                                <i class="fa-solid fa-chevron-down text-xs text-[var(--color-text-muted)]
+                           transition-transform group-open:rotate-180"></i>
+                            </summary>
+                            <div class="px-6 pb-5 text-sm leading-7 text-[var(--color-text-body)]
+                          border-t border-[var(--color-border)]">
+                                Go to the Login page and click "Forgot password". Enter your registered email address
+                                and
+                                we'll send you a reset link within a few minutes.
+                            </div>
+                        </details>
+
+                        <details class="group bg-[var(--color-bg-section)]
+                            border border-[var(--color-border)]
+                            rounded-sm overflow-hidden">
+                            <summary class="flex items-center justify-between
+                              px-6 py-4 cursor-pointer
+                              text-sm font-medium text-[var(--color-text-heading)]
+                              hover:bg-[var(--color-bg-page)] transition
+                              list-none">
+                                Can I delete my account?
+                                <i class="fa-solid fa-chevron-down text-xs text-[var(--color-text-muted)]
+                           transition-transform group-open:rotate-180"></i>
+                            </summary>
+                            <div class="px-6 pb-5 text-sm leading-7 text-[var(--color-text-body)]
+                          border-t border-[var(--color-border)]">
+                                Yes. You can request account deletion by contacting our support team. Please note that
+                                any
+                                active rentals must be settled before deletion can be processed.
+                            </div>
+                        </details>
+
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="bg-[var(--color-primary-dark)] rounded-sm px-8 py-10 text-center text-white">
+                    <p class="text-xs tracking-widest uppercase text-white/50 mb-2">Still have questions?</p>
+                    <h3 class="font-heading text-2xl font-bold mb-3">We're here to help</h3>
+                    <p class="text-sm text-white/60 mb-6">Our team is available Mon–Fri, 9 AM – 4 PM (Bangkok time)</p>
+                    <a href="mailto:hello@folioleaflet.com" class="inline-flex items-center gap-2 px-6 py-3
+                    bg-white text-[var(--color-primary-dark)]
+                    text-sm font-semibold rounded-sm
+                    hover:bg-white/90 transition">
+                        <i class="fa-solid fa-envelope text-xs"></i>
+                        Contact Support
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</section>

@@ -1,0 +1,43 @@
+<div class="w-full h-auto flex flex-col items-start justify-center gap-10">
+  <h2 class="bookcardList_heading">
+    {{ listName() }}
+  </h2>
+
+  <div class="flex gap-5 items-center w-full">
+
+    <button
+      (click)="prev()"
+      class="flex-shrink-0 w-10 h-10 rounded-full border border-zinc-200
+            flex items-center justify-center
+            transition hover:bg-zinc-100"
+    >
+      <i class="fa-solid fa-arrow-left text-sm"></i>
+    </button>
+
+    <div class="overflow-hidden flex-1" #viewport>
+      <div
+        class="flex"
+        [class.transition-transform]="animate"
+        [class.duration-300]="animate"
+        [style.gap.px]="gap"
+        [style.transform]="'translateX(-' + offset * cardWidth + 'px)'"
+      >
+        @for (book of displayBooks; track $index) {
+          <div class="flex-shrink-0" [style.width.px]="width">
+            <app-bookcard [book]="book" />
+          </div>
+        }
+      </div>
+    </div>
+
+    <button
+      (click)="next()"
+      class="flex-shrink-0 w-10 h-10 rounded-full border border-zinc-200
+            flex items-center justify-center
+            transition hover:bg-zinc-100"
+    >
+      <i class="fa-solid fa-arrow-right text-sm"></i>
+    </button>
+
+  </div>
+</div>

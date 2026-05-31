@@ -1,0 +1,241 @@
+<div class="home-container bg-[var(--color-bg-page)]">
+    <!-- HERO SECTION -->
+    <section class="hero-section
+        relative isolate overflow-hidden
+        min-h-[95vh] w-full flex items-center
+        bg-[var(--color-bg-section)]
+    ">
+        <div class="absolute overflow-hidden inset-0 -z-20">
+            <img
+                src="https://i1-c.pinimg.com/1200x/94/a6/51/94a65135c24e6adbd307861cdde32ea9.jpg"
+                alt="Library background"
+                class="h-full w-full object-cover scale-105"
+            >
+        </div>
+<!-- OVERLAY -->
+        <div
+            class="absolute inset-0 -z-10
+            bg-black/45"
+        ></div>
+
+<!-- OPTIONAL GLOW -->
+        <div
+            class="absolute left-[-120px] top-1/2
+            h-[350px] w-[350px]
+            -translate-y-1/2
+            rounded-full
+            bg-[var(--color-primary)]/20
+            blur-3xl"
+        ></div>
+
+        <div
+            class="relative z-10 mx-auto
+            flex mx-auto w-full max-w-screen-2xl flex-col
+            items-start justify-center
+            px-6 py-24
+            lg:px-12"
+        >
+            <div
+                class="mb-5 flex items-center gap-4
+                text-sm uppercase tracking-[0.3em]
+                text-[var(--color-text-primary)]"
+                >
+                <span
+                    class="h-[1.5px] w-16
+                    bg-[var(--color-primary)]"
+                ></span>
+
+                <span class="font-medium text-white">
+                    Book for everyone
+                </span>
+            </div>
+
+            <!-- HEADING -->
+            <h1
+                class="hero-heading font-heading
+                max-w-3xl
+                text-5xl leading-[1.05]
+                font-semibold tracking-tight
+                text-[var(--color-text-primary)]
+                sm:text-6xl
+                lg:text-7xl"
+            >
+                <span class="text-[var(--color-tan)]">
+                    Leaflet —
+                </span>
+
+                <span class="block text-[var(--color-primary-tint)]">
+                    Your Reading Folio
+                </span>
+            </h1>
+
+            <!-- DESCRIPTION -->
+            <p
+            class="hero-description font-body
+            mt-6 max-w-2xl
+            text-base leading-8
+            text-[var(--color-bg-page)]
+            sm:text-lg"
+            >
+                Track what you've read, discover what's next,
+                and build a personal library that reflects
+                your taste, memories, and reading journey —
+                all in one beautifully organised space.
+            </p>
+
+            <!-- BUTTONS -->
+            <div class="mt-10 flex flex-wrap items-center gap-4">
+
+                <!-- PRIMARY BUTTON -->
+                <button
+                    class="
+                    group inline-flex items-center gap-3
+                    rounded-full
+                    bg-[var(--color-primary)]
+                    px-7 py-4
+                    text-sm font-medium text-white
+                    transition-all duration-300
+                    hover:scale-[1.02]
+                    hover:shadow-[0_10px_30px_rgba(0,0,0,0.25)]
+                    "
+                >
+                    <span>Get Started</span>
+
+                    <i
+                    class="fa-solid fa-arrow-right
+                    transition-transform duration-300
+                    group-hover:translate-x-1"
+                    ></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section
+    class="aboutus-section relative overflow-hidden
+    bg-[var(--color-bg-muted)]
+    px-6 py-24 lg:px-12"
+    >
+
+        <!-- BACKGROUND GLOW -->
+        <div
+            class="absolute left-1/2 top-0
+            h-[350px] w-[350px]
+            -translate-x-1/2
+            rounded-full
+            bg-[var(--color-primary)]/10
+            blur-3xl"
+        ></div>
+
+        <div
+            class="relative z-10 mx-auto
+            flex max-w-7xl flex-col
+            items-center"
+        >
+
+            <!-- SECTION LABEL -->
+            <span
+            class="mb-4 inline-flex items-center gap-3
+            text-sm font-medium uppercase
+            tracking-[0.3em]
+            text-[var(--color-primary)]"
+            >
+            <span class="h-[1.5px] w-12 bg-[var(--color-primary)]"></span>
+            About Us
+            </span>
+
+            <!-- HEADING -->
+            <h2
+            class="font-heading
+            text-center text-4xl font-semibold
+            tracking-tight
+            text-[var(--color-text-heading)]
+            sm:text-5xl"
+            >
+            A Modern Way
+            <span class="text-[var(--color-primary)]">
+                to Read & Rent
+            </span>
+            </h2>
+
+            <!-- DESCRIPTION -->
+            <p
+            class="mt-6 max-w-3xl
+            text-center text-base leading-8
+            text-[var(--color-text-body)]
+            sm:text-lg"
+            >
+            Folio-Leaflet is an online book-rental platform designed
+            to make borrowing books simple, accessible, and modern.
+            Browse collections online, reserve instantly, and pick
+            up your books without the hassle of traditional library systems.
+            <br><br>
+            We believe reading should feel convenient, affordable,
+            and enjoyable for everyone.
+            </p>
+
+            <!-- FEATURE GRID -->
+            <div class="mt-16 grid w-full grid-cols-2 gap-6">
+
+                <!-- CARD 1 -->
+                <div class="group rounded-3xl border border-[var(--color-border)]/50 bg-white/70 p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+                    <div class="flex items-center gap-3 mb-5">
+                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-primary)]/10 text-[var(--color-primary)]">
+                        <i class="fa-solid fa-book-open text-xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-semibold text-[var(--color-text-heading)]">Easy Book Rental</h3>
+                    </div>
+                    <p class="text-sm leading-7 text-[var(--color-text-body)]">Browse and reserve books online anytime without waiting in physical queues.</p>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="group rounded-3xl border border-[var(--color-border)]/50 bg-white/70 p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+                    <div class="flex items-center gap-3 mb-5">
+                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-primary)]/10 text-[var(--color-primary)]">
+                        <i class="fa-solid fa-layer-group text-xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-semibold text-[var(--color-text-heading)]">Large Collection</h3>
+                    </div>
+                    <p class="text-sm leading-7 text-[var(--color-text-body)]">Discover novels, academic books, bestsellers, and hidden gems in one place.</p>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="group rounded-3xl border border-[var(--color-border)]/50 bg-white/70 p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+                    <div class="flex items-center gap-3 mb-5">
+                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-primary)]/10 text-[var(--color-primary)]">
+                        <i class="fa-solid fa-clock text-xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-semibold text-[var(--color-text-heading)]">Save Time</h3>
+                    </div>
+                    <p class="text-sm leading-7 text-[var(--color-text-body)]">Reserve books in advance and pick them up quickly at the rental point.</p>
+                </div>
+
+                <!-- CARD 4 -->
+                <div class="group rounded-3xl border border-[var(--color-border)]/50 bg-white/70 p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+                    <div class="flex items-center gap-3 mb-5">
+                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-primary)]/10 text-[var(--color-primary)]">
+                        <i class="fa-solid fa-users text-xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-semibold text-[var(--color-text-heading)]">Community Focused</h3>
+                    </div>
+                    <p class="text-sm leading-7 text-[var(--color-text-body)]">Built for readers who want a simple, modern, and affordable reading experience.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="categorycardlist mx-auto w-full max-w-screen-2xl px-6 py-24">
+        <app-categorylist [listName]="'Browse by category'"></app-categorylist>
+    </section>
+
+    <section class="bookcardlist mx-auto w-full max-w-screen-2xl px-6 py-24">
+        <app-bookcardlist [listName]="'Trending'" />
+    </section>
+
+    <section class="bookcardlist mx-auto w-full max-w-screen-2xl px-6 py-24">
+        <app-bookcardlist [listName]="'Recent'" />
+    </section>
+
+</div>

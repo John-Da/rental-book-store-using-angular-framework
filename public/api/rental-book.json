@@ -1,0 +1,707 @@
+[
+  {
+    "id": 1,
+    "customerId": 1,
+    "rentalDate": "2024-12-12T04:44:55.164417",
+    "totalPrice": 500.84,
+    "status": "UNPAID",
+    "items": [
+      {
+        "id": 2,
+        "rentalId": 1,
+        "bookId": 15,
+        "quantity": 2,
+        "duration": 5,
+        "pricePerDay": 1.99,
+        "totalPrice": 19.9,
+        "dueDate": "2026-05-17T04:44:55.164417",
+        "returnDate": null,
+        "status": "RENTED",
+        "book": {
+          "title": "Dune",
+          "author": "Frank Herbert",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780441013593-L.jpg"
+        }
+      },
+      {
+        "id": 3,
+        "rentalId": 1,
+        "bookId": 20,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 1.99,
+        "totalPrice": 5.97,
+        "dueDate": "2026-05-15T04:44:55.164417",
+        "returnDate": null,
+        "status": "RENTED",
+        "book": {
+          "title": "Gone Girl",
+          "author": "Gillian Flynn",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780307588371-L.jpg"
+        }
+      },
+      {
+        "id": 1,
+        "rentalId": 1,
+        "bookId": 10,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 4.99,
+        "totalPrice": 14.97,
+        "dueDate": "2026-05-15T04:44:55.164417",
+        "returnDate": "2026-05-12T04:48:57.44094",
+        "status": "RENTED",
+        "book": {
+          "title": "To Kill a Mockingbird",
+          "author": "Harper Lee",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780061935466-L.jpg"
+        }
+      },
+      {
+        "id": 3,
+        "rentalId": 1,
+        "bookId": 20,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 1.99,
+        "totalPrice": 5.97,
+        "dueDate": "2026-05-15T04:44:55.164417",
+        "returnDate": null,
+        "status": "RENTED",
+        "book": {
+          "title": "Gone Girl",
+          "author": "Gillian Flynn",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780307588371-L.jpg"
+        }
+      },
+      {
+        "id": 3,
+        "rentalId": 1,
+        "bookId": 20,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 1.99,
+        "totalPrice": 5.97,
+        "dueDate": "2026-05-15T04:44:55.164417",
+        "returnDate": null,
+        "status": "RENTED",
+        "book": {
+          "title": "Gone Girl",
+          "author": "Gillian Flynn",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780307588371-L.jpg"
+        }
+      }
+    ],
+    "createdAt": "2026-05-12T04:44:55.164388"
+  },
+  {
+    "id": 2,
+    "customerId": 1,
+    "rentalDate": "2025-05-12T06:23:13.211176",
+    "totalPrice": 123.84,
+    "status": "PAID",
+    "items": [
+      {
+        "id": 5,
+        "rentalId": 2,
+        "bookId": 15,
+        "quantity": 2,
+        "duration": 5,
+        "pricePerDay": 1.99,
+        "totalPrice": 19.9,
+        "dueDate": "2026-05-17T06:23:13.211176",
+        "returnDate": null,
+        "status": "LATE",
+        "book": {
+          "title": "Dune",
+          "author": "Frank Herbert",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780441013593-L.jpg"
+        }
+      },
+      {
+        "id": 6,
+        "rentalId": 2,
+        "bookId": 20,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 1.99,
+        "totalPrice": 5.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": null,
+        "status": "LATE",
+        "book": {
+          "title": "Gone Girl",
+          "author": "Gillian Flynn",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780307588371-L.jpg"
+        }
+      },
+      {
+        "id": 4,
+        "rentalId": 2,
+        "bookId": 10,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 4.99,
+        "totalPrice": 14.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": "2026-05-12T06:24:17.30829",
+        "status": "LATE",
+        "book": {
+          "title": "To Kill a Mockingbird",
+          "author": "Harper Lee",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780061935466-L.jpg"
+        }
+      }
+    ],
+    "createdAt": "2026-05-12T06:23:13.211133"
+  },
+  {
+    "id": 3,
+    "customerId": 1,
+    "rentalDate": "2026-05-12T06:23:13.211176",
+    "totalPrice": 12.84,
+    "status": "PAID",
+    "items": [
+      {
+        "id": 5,
+        "rentalId": 3,
+        "bookId": 15,
+        "quantity": 2,
+        "duration": 5,
+        "pricePerDay": 1.99,
+        "totalPrice": 19.9,
+        "dueDate": "2026-05-17T06:23:13.211176",
+        "returnDate": "2026-05-16T06:23:13.211176",
+        "status": "RETURNED",
+        "book": {
+          "title": "Dune",
+          "author": "Frank Herbert",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780441013593-L.jpg"
+        }
+      },
+      {
+        "id": 6,
+        "rentalId": 3,
+        "bookId": 20,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 1.99,
+        "totalPrice": 5.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": "2026-05-14T06:23:13.211176",
+        "status": "RETURNED",
+        "book": {
+          "title": "Gone Girl",
+          "author": "Gillian Flynn",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780307588371-L.jpg"
+        }
+      },
+      {
+        "id": 4,
+        "rentalId": 3,
+        "bookId": 10,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 4.99,
+        "totalPrice": 14.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": "2026-05-12T06:24:17.30829",
+        "status": "RETURNED",
+        "book": {
+          "title": "To Kill a Mockingbird",
+          "author": "Harper Lee",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780061935466-L.jpg"
+        }
+      }
+    ],
+    "createdAt": "2026-05-12T06:23:13.211133"
+  },
+  {
+    "id": 4,
+    "customerId": 1,
+    "rentalDate": "2026-01-12T06:23:13.211176",
+    "totalPrice": 36.84,
+    "status": "PAID",
+    "items": [
+      {
+        "id": 5,
+        "rentalId": 4,
+        "bookId": 15,
+        "quantity": 2,
+        "duration": 5,
+        "pricePerDay": 1.99,
+        "totalPrice": 19.9,
+        "dueDate": "2026-05-17T06:23:13.211176",
+        "returnDate": null,
+        "status": "RENTED",
+        "book": {
+          "title": "Dune",
+          "author": "Frank Herbert",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780441013593-L.jpg"
+        }
+      },
+      {
+        "id": 6,
+        "rentalId": 4,
+        "bookId": 20,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 1.99,
+        "totalPrice": 5.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": null,
+        "status": "RENTED",
+        "book": {
+          "title": "Gone Girl",
+          "author": "Gillian Flynn",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780307588371-L.jpg"
+        }
+      },
+      {
+        "id": 4,
+        "rentalId": 4,
+        "bookId": 10,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 4.99,
+        "totalPrice": 14.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": null,
+        "status": "RENTED",
+        "book": {
+          "title": "To Kill a Mockingbird",
+          "author": "Harper Lee",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780061935466-L.jpg"
+        }
+      }
+    ],
+    "createdAt": "2026-05-12T06:23:13.211133"
+  },
+  {
+    "id": 5,
+    "customerId": 1,
+    "rentalDate": "2026-03-12T06:23:13.211176",
+    "totalPrice": 123.84,
+    "status": "PAID",
+    "items": [
+      {
+        "id": 5,
+        "rentalId": 5,
+        "bookId": 15,
+        "quantity": 2,
+        "duration": 5,
+        "pricePerDay": 1.99,
+        "totalPrice": 19.9,
+        "dueDate": "2026-05-17T06:23:13.211176",
+        "returnDate": "2026-05-16T06:23:13.211176",
+        "status": "RETURNED",
+        "book": {
+          "title": "Dune",
+          "author": "Frank Herbert",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780441013593-L.jpg"
+        }
+      },
+      {
+        "id": 6,
+        "rentalId": 5,
+        "bookId": 20,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 1.99,
+        "totalPrice": 5.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": "2026-05-14T06:23:13.211176",
+        "status": "RETURNED",
+        "book": {
+          "title": "Gone Girl",
+          "author": "Gillian Flynn",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780307588371-L.jpg"
+        }
+      },
+      {
+        "id": 4,
+        "rentalId": 5,
+        "bookId": 10,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 4.99,
+        "totalPrice": 14.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": "2026-05-12T06:24:17.30829",
+        "status": "RETURNED",
+        "book": {
+          "title": "To Kill a Mockingbird",
+          "author": "Harper Lee",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780061935466-L.jpg"
+        }
+      }
+    ],
+    "createdAt": "2026-05-12T06:23:13.211133"
+  },
+  {
+    "id": 6,
+    "customerId": 1,
+    "rentalDate": "2026-02-12T06:23:13.211176",
+    "totalPrice": 147.84,
+    "status": "PAID",
+    "items": [
+      {
+        "id": 5,
+        "rentalId": 6,
+        "bookId": 15,
+        "quantity": 2,
+        "duration": 5,
+        "pricePerDay": 1.99,
+        "totalPrice": 19.9,
+        "dueDate": "2026-05-17T06:23:13.211176",
+        "returnDate": "2026-05-16T06:23:13.211176",
+        "status": "RETURNED",
+        "book": {
+          "title": "Dune",
+          "author": "Frank Herbert",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780441013593-L.jpg"
+        }
+      },
+      {
+        "id": 6,
+        "rentalId": 6,
+        "bookId": 20,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 1.99,
+        "totalPrice": 5.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": "2026-05-14T06:23:13.211176",
+        "status": "RETURNED",
+        "book": {
+          "title": "Gone Girl",
+          "author": "Gillian Flynn",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780307588371-L.jpg"
+        }
+      },
+      {
+        "id": 4,
+        "rentalId": 6,
+        "bookId": 10,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 4.99,
+        "totalPrice": 14.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": "2026-05-12T06:24:17.30829",
+        "status": "RETURNED",
+        "book": {
+          "title": "To Kill a Mockingbird",
+          "author": "Harper Lee",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780061935466-L.jpg"
+        }
+      }
+    ],
+    "createdAt": "2026-05-12T06:23:13.211133"
+  },
+  {
+    "id": 7,
+    "customerId": 1,
+    "rentalDate": "2026-02-12T06:23:13.211176",
+    "totalPrice": 147.84,
+    "status": "PAID",
+    "items": [
+      {
+        "id": 5,
+        "rentalId": 6,
+        "bookId": 15,
+        "quantity": 2,
+        "duration": 5,
+        "pricePerDay": 1.99,
+        "totalPrice": 19.9,
+        "dueDate": "2026-05-17T06:23:13.211176",
+        "returnDate": "2026-05-16T06:23:13.211176",
+        "status": "RETURNED",
+        "book": {
+          "title": "Dune",
+          "author": "Frank Herbert",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780441013593-L.jpg"
+        }
+      },
+      {
+        "id": 6,
+        "rentalId": 6,
+        "bookId": 20,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 1.99,
+        "totalPrice": 5.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": "2026-05-14T06:23:13.211176",
+        "status": "RETURNED",
+        "book": {
+          "title": "Gone Girl",
+          "author": "Gillian Flynn",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780307588371-L.jpg"
+        }
+      },
+      {
+        "id": 4,
+        "rentalId": 6,
+        "bookId": 10,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 4.99,
+        "totalPrice": 14.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": "2026-05-12T06:24:17.30829",
+        "status": "RETURNED",
+        "book": {
+          "title": "To Kill a Mockingbird",
+          "author": "Harper Lee",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780061935466-L.jpg"
+        }
+      }
+    ],
+    "createdAt": "2026-05-12T06:23:13.211133"
+  },
+  {
+    "id": 8,
+    "customerId": 1,
+    "rentalDate": "2026-02-12T06:23:13.211176",
+    "totalPrice": 147.84,
+    "status": "PAID",
+    "items": [
+      {
+        "id": 5,
+        "rentalId": 6,
+        "bookId": 15,
+        "quantity": 2,
+        "duration": 5,
+        "pricePerDay": 1.99,
+        "totalPrice": 19.9,
+        "dueDate": "2026-05-17T06:23:13.211176",
+        "returnDate": "2026-05-16T06:23:13.211176",
+        "status": "RETURNED",
+        "book": {
+          "title": "Dune",
+          "author": "Frank Herbert",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780441013593-L.jpg"
+        }
+      },
+      {
+        "id": 6,
+        "rentalId": 6,
+        "bookId": 20,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 1.99,
+        "totalPrice": 5.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": "2026-05-14T06:23:13.211176",
+        "status": "RETURNED",
+        "book": {
+          "title": "Gone Girl",
+          "author": "Gillian Flynn",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780307588371-L.jpg"
+        }
+      },
+      {
+        "id": 4,
+        "rentalId": 6,
+        "bookId": 10,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 4.99,
+        "totalPrice": 14.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": "2026-05-12T06:24:17.30829",
+        "status": "RETURNED",
+        "book": {
+          "title": "To Kill a Mockingbird",
+          "author": "Harper Lee",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780061935466-L.jpg"
+        }
+      }
+    ],
+    "createdAt": "2026-05-12T06:23:13.211133"
+  },
+  {
+    "id": 9,
+    "customerId": 1,
+    "rentalDate": "2026-02-12T06:23:13.211176",
+    "totalPrice": 147.84,
+    "status": "PAID",
+    "items": [
+      {
+        "id": 5,
+        "rentalId": 6,
+        "bookId": 15,
+        "quantity": 2,
+        "duration": 5,
+        "pricePerDay": 1.99,
+        "totalPrice": 19.9,
+        "dueDate": "2026-05-17T06:23:13.211176",
+        "returnDate": "2026-05-16T06:23:13.211176",
+        "status": "RETURNED",
+        "book": {
+          "title": "Dune",
+          "author": "Frank Herbert",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780441013593-L.jpg"
+        }
+      },
+      {
+        "id": 6,
+        "rentalId": 6,
+        "bookId": 20,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 1.99,
+        "totalPrice": 5.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": "2026-05-14T06:23:13.211176",
+        "status": "RETURNED",
+        "book": {
+          "title": "Gone Girl",
+          "author": "Gillian Flynn",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780307588371-L.jpg"
+        }
+      },
+      {
+        "id": 4,
+        "rentalId": 6,
+        "bookId": 10,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 4.99,
+        "totalPrice": 14.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": "2026-05-12T06:24:17.30829",
+        "status": "RETURNED",
+        "book": {
+          "title": "To Kill a Mockingbird",
+          "author": "Harper Lee",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780061935466-L.jpg"
+        }
+      }
+    ],
+    "createdAt": "2026-05-12T06:23:13.211133"
+  },
+  {
+    "id": 10,
+    "customerId": 1,
+    "rentalDate": "2026-02-12T06:23:13.211176",
+    "totalPrice": 147.84,
+    "status": "PAID",
+    "items": [
+      {
+        "id": 5,
+        "rentalId": 6,
+        "bookId": 15,
+        "quantity": 2,
+        "duration": 5,
+        "pricePerDay": 1.99,
+        "totalPrice": 19.9,
+        "dueDate": "2026-05-17T06:23:13.211176",
+        "returnDate": "2026-05-16T06:23:13.211176",
+        "status": "RETURNED",
+        "book": {
+          "title": "Dune",
+          "author": "Frank Herbert",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780441013593-L.jpg"
+        }
+      },
+      {
+        "id": 6,
+        "rentalId": 6,
+        "bookId": 20,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 1.99,
+        "totalPrice": 5.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": "2026-05-14T06:23:13.211176",
+        "status": "RETURNED",
+        "book": {
+          "title": "Gone Girl",
+          "author": "Gillian Flynn",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780307588371-L.jpg"
+        }
+      },
+      {
+        "id": 4,
+        "rentalId": 6,
+        "bookId": 10,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 4.99,
+        "totalPrice": 14.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": "2026-05-12T06:24:17.30829",
+        "status": "RETURNED",
+        "book": {
+          "title": "To Kill a Mockingbird",
+          "author": "Harper Lee",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780061935466-L.jpg"
+        }
+      }
+    ],
+    "createdAt": "2026-05-12T06:23:13.211133"
+  },
+  {
+    "id": 11,
+    "customerId": 1,
+    "rentalDate": "2026-02-12T06:23:13.211176",
+    "totalPrice": 147.84,
+    "status": "PAID",
+    "items": [
+      {
+        "id": 5,
+        "rentalId": 6,
+        "bookId": 15,
+        "quantity": 2,
+        "duration": 5,
+        "pricePerDay": 1.99,
+        "totalPrice": 19.9,
+        "dueDate": "2026-05-17T06:23:13.211176",
+        "returnDate": "2026-05-16T06:23:13.211176",
+        "status": "RETURNED",
+        "book": {
+          "title": "Dune",
+          "author": "Frank Herbert",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780441013593-L.jpg"
+        }
+      },
+      {
+        "id": 6,
+        "rentalId": 6,
+        "bookId": 20,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 1.99,
+        "totalPrice": 5.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": "2026-05-14T06:23:13.211176",
+        "status": "RETURNED",
+        "book": {
+          "title": "Gone Girl",
+          "author": "Gillian Flynn",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780307588371-L.jpg"
+        }
+      },
+      {
+        "id": 4,
+        "rentalId": 6,
+        "bookId": 10,
+        "quantity": 1,
+        "duration": 3,
+        "pricePerDay": 4.99,
+        "totalPrice": 14.97,
+        "dueDate": "2026-05-15T06:23:13.211176",
+        "returnDate": "2026-05-12T06:24:17.30829",
+        "status": "RETURNED",
+        "book": {
+          "title": "To Kill a Mockingbird",
+          "author": "Harper Lee",
+          "imageUrl": "https://covers.openlibrary.org/b/isbn/9780061935466-L.jpg"
+        }
+      }
+    ],
+    "createdAt": "2026-05-12T06:23:13.211133"
+  }
+]

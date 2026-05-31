@@ -1,0 +1,93 @@
+<!-- Reusable form block -->
+<ng-template #formContent>
+
+  <h1 class="auth-title">Sign in</h1>
+
+  <div class="form-group">
+    <label [class.error-label]="usernameError">
+      Username@if (usernameError) {<span class="required">*</span>}
+    </label>
+    <input
+      type="text"
+      [(ngModel)]="username"
+      placeholder="Enter your username"
+      [class.input-error]="usernameError"
+    />
+  </div>
+
+  <div class="form-group">
+    <label [class.error-label]="passwordError">
+      Password@if (passwordError) {<span class="required">*</span>}
+    </label>
+    <div class="input-wrapper">
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        [(ngModel)]="password"
+        placeholder="Enter your password"
+        [class.input-error]="passwordError"
+      />
+      @if (password) {
+        <button class="toggle-pw" type="button" (click)="togglePassword()">
+          @if (!showPassword) {
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            </svg>
+          } @else {
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 0-8.268-2.943-9.542-7a9.965 9.965 0 012.212-3.592M6.228 6.228A9.965 9.965 0 0112 5c4.477 0 8.268 2.943 9.542 7a9.965 9.965 0 01-4.423 5.206M3 3l18 18"/>
+            </svg>
+          }
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (errorMessage) {
+    <div class="error-banner">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+      </svg>
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (!isModal()) {
+    <p class="auth-link-text">
+      Don't have an account?
+      <a routerLink="/auth/signup" class="auth-link">Sign up</a>
+    </p>
+  }
+
+  <button class="btn-primary" (click)="onSubmit()" [disabled]="isLoading()">
+    {{ isLoading() ? 'Signing in...' : 'Sign in' }}
+  </button>
+
+</ng-template>
+
+<!-- ── Modal mode ── -->
+@if (isModal()) {
+  <div class="auth-form-container p-8">
+    <ng-container *ngTemplateOutlet="formContent" />
+  </div>
+
+<!-- ── Page mode ── -->
+} @else {
+  @if (isLoading()) {
+    <app-loading></app-loading>  <!-- ← only shows on full page, not modal -->
+  } @else {
+    <div class="auth-layout">
+      <div class="auth-image"></div>
+      <div class="auth-form-side">
+        <div class="auth-form-container">
+          <a routerLink="/" class="flex items-center justify-center gap-2 mb-12">
+            <img src="/assets/images/FolioLeaflet.svg" alt="logo" class="h-9 w-auto">
+            <span class="font-folio text-xl font-bold text-[var(--wordmark-script)]">Folio</span>
+            <span class="font-leaflet text-xl font-medium text-[var(--wordmark-bold)]">Leaflet</span>
+          </a>
+          <ng-container *ngTemplateOutlet="formContent" />
+        </div>
+      </div>
+    </div>
+  }
+}

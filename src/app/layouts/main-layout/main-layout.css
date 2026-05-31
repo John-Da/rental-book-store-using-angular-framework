@@ -1,0 +1,23 @@
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--color-bg-page);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-inner {
+  max-width: 80rem;
+  width: 100%;
+  margin-inline: auto;
+  padding: 2.5rem 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .footer-inner {
+    padding-inline: 2.5rem;
+  }
+}

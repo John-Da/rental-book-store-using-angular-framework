@@ -1,0 +1,15 @@
+.nav-item:hover {
+  background-color: var(--color-bg-section);
+  color: var(--color-text-primary) !important;
+}
+
+.active-nav {
+  background-color: var(--color-primary-tint) !important;
+  color: var(--color-primary) !important;
+  font-weight: 500;
+}
+
+.logout-btn:hover {
+  background-color: #fef2f2;
+  color: #dc2626 !important;
+}
